@@ -24,8 +24,8 @@ export default function Header() {
       href={href}
       onClick={() => setIsMobileMenuOpen(false)}
       className={cn(
-        'transition-colors hover:text-primary',
-        pathname === href ? 'text-primary font-semibold' : 'text-foreground/60'
+        'transition-colors text-primary-foreground/80 hover:text-primary-foreground',
+        pathname === href ? 'text-primary-foreground font-semibold' : ''
       )}
     >
       {label}
@@ -33,11 +33,11 @@ export default function Header() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 shadow-sm backdrop-blur-sm">
+    <header className="sticky top-0 z-50 w-full border-b bg-primary text-primary-foreground shadow-sm">
       <div className="container mx-auto flex h-16 items-center justify-between px-4">
         <Link href="/" className="flex items-center gap-2">
-          <University className="h-6 w-6 text-primary" />
-          <span className="text-xl font-bold text-primary font-headline">
+          <University className="h-6 w-6" />
+          <span className="text-xl font-bold font-headline">
             PlaceArchive
           </span>
         </Link>
@@ -49,7 +49,7 @@ export default function Header() {
         </nav>
 
         <div className="hidden md:flex">
-          <Button asChild>
+          <Button asChild variant="secondary">
             <Link href="/login">Login</Link>
           </Button>
         </div>
@@ -57,7 +57,7 @@ export default function Header() {
         <div className="md:hidden">
           <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="hover:bg-primary-foreground/10 focus-visible:bg-primary-foreground/10">
                 <Menu />
                 <span className="sr-only">Open menu</span>
               </Button>
@@ -80,7 +80,17 @@ export default function Header() {
                 </div>
                 <nav className="flex flex-col space-y-4 text-lg">
                   {navLinks.map((link) => (
-                    <NavLink key={link.href} {...link} />
+                    <Link
+                      key={link.href}
+                      href={link.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className={cn(
+                        'transition-colors hover:text-primary',
+                        pathname === link.href ? 'text-primary font-semibold' : 'text-foreground/60'
+                      )}
+                    >
+                      {link.label}
+                    </Link>
                   ))}
                 </nav>
                  <Button asChild>
