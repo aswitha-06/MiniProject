@@ -5,18 +5,22 @@ import type { Company } from '@/lib/types';
 import CompanyCard from '@/components/company-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card } from '@/components/ui/card';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CompaniesList() {
   const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
+  
   const companiesCollection = useMemoFirebase(() => {
-    if (!firestore) return null;
+    if (!firestore || !user) return null;
     return collection(firestore, 'companies');
-  }, [firestore]);
+  }, [firestore, user]);
 
-  const { data: allCompanies, isLoading } = useCollection<Company>(companiesCollection);
+  const { data: allCompanies, isLoading: isDataLoading } = useCollection<Company>(companiesCollection);
+  
+  const isLoading = isUserLoading || (user && isDataLoading);
   
   const [yearFilter, setYearFilter] = useState<string>('all');
   const [roleFilter, setRoleFilter] = useState<string>('all');
@@ -46,7 +50,7 @@ export default function CompaniesList() {
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
             <label htmlFor="year-filter" className="block text-sm font-medium text-foreground/80 mb-1">Filter by Year</label>
-            <Select value={yearFilter} onValueChange={setYearFilter} disabled={isLoading}>
+            <Select value={yearFilter} onValueChange={setYearFilter} disabled={isLoading || !user}>
               <SelectTrigger id="year-filter" className="w-full">
                 <SelectValue placeholder="Select Year" />
               </SelectTrigger>
@@ -59,7 +63,7 @@ export default function CompaniesList() {
           </div>
           <div className="flex-1">
             <label htmlFor="role-filter" className="block text-sm font-medium text-foreground/80 mb-1">Filter by Role</label>
-            <Select value={roleFilter} onValueChange={setRoleFilter} disabled={isLoading}>
+            <Select value={roleFilter} onValueChange={setRoleFilter} disabled={isLoading || !user}>
               <SelectTrigger id="role-filter" className="w-full">
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
@@ -86,6 +90,10 @@ export default function CompaniesList() {
               </div>
             </Card>
           ))}
+        </div>
+      ) : !user ? (
+        <div className="text-center py-16">
+            <p className="text-lg text-foreground/70">Please log in to view company information.</p>
         </div>
       ) : filteredCompanies.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

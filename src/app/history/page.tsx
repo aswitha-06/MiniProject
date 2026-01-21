@@ -10,7 +10,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { useCollection, useFirestore, useMemoFirebase, useUser } from "@/firebase";
 import { collection } from "firebase/firestore";
 import type { Company } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -18,12 +18,16 @@ import { Card } from "@/components/ui/card";
 
 export default function HistoryPage() {
   const firestore = useFirestore();
-  const companiesCollection = useMemoFirebase(() => {
-    if (!firestore) return null;
-    return collection(firestore, 'companies');
-  }, [firestore]);
+  const { user, isUserLoading } = useUser();
 
-  const { data: placements, isLoading } = useCollection<Company>(companiesCollection);
+  const companiesCollection = useMemoFirebase(() => {
+    if (!firestore || !user) return null;
+    return collection(firestore, 'companies');
+  }, [firestore, user]);
+
+  const { data: placements, isLoading: isDataLoading } = useCollection<Company>(companiesCollection);
+
+  const isLoading = isUserLoading || (user && isDataLoading);
 
   const sortedHistory = useMemo(() => {
     if (!placements) return [];
@@ -61,6 +65,10 @@ export default function HistoryPage() {
                   <TableCell className="text-right"><Skeleton className="h-5 w-12 ml-auto" /></TableCell>
                 </TableRow>
               ))
+            ) : !user ? (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center h-24">Please log in to view placement history.</TableCell>
+              </TableRow>
             ) : sortedHistory.length > 0 ? (
               sortedHistory.map((item) => (
                 <TableRow key={item.id}>
