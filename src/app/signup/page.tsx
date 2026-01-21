@@ -38,7 +38,7 @@ const formSchema = z.object({
   year: z.string({ required_error: "Please select a year." }),
 });
 
-const branches = ["Computer Science", "Information Technology", "Electronics", "Mechanical", "Civil"];
+const branches = ["CSE", "CSM", "CAD", "CIV", "MEC", "ECE", "EEE"];
 const years = ["1", "2", "3", "4"];
 
 export default function SignupPage() {
