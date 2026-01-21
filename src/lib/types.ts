@@ -26,4 +26,5 @@ export interface UserProfile {
     rollNumber?: string;
     branch?: string;
     year?: string;
+    adminId?: string;
 }
