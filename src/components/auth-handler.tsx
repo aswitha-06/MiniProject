@@ -25,15 +25,15 @@ export function AuthHandler() {
         }
         return;
       }
-
+      
       if (role === 'student' && isAdminPage) {
-        // If a student tries to access an admin page, redirect them.
         router.replace('/');
       }
 
     } else {
       // User is not logged in
       if (isAdminPage) {
+        // If an unauthenticated user tries to access admin, send to login
         router.replace('/login');
       }
     }
