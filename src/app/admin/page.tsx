@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { Company } from '@/lib/types';
-import { useCollection, useFirestore, useMemoFirebase, deleteDocumentNonBlocking } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -47,6 +47,54 @@ export default function AdminPage() {
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [companyToDelete, setCompanyToDelete] = useState<Company | null>(null);
   
+  useEffect(() => {
+    if (firestore && companies && companies.length === 0 && !isLoading) {
+      const dummyCompanies: Omit<Company, 'id'>[] = [
+        {
+          name: 'Google',
+          role: 'Software Engineer',
+          ctc: 30,
+          year: 2023,
+          eligibility: 'CGPA > 8.0, No backlogs',
+          interviewRounds: '1. Online Assessment, 2. Technical Interview 1, 3. Technical Interview 2, 4. Googliness & Leadership',
+          selectedCount: 15,
+        },
+        {
+          name: 'Microsoft',
+          role: 'SDE-1',
+          ctc: 25,
+          year: 2023,
+          eligibility: 'CGPA > 7.5, All branches',
+          interviewRounds: '1. Online Coding Round, 2. Technical Interview (DSA), 3. System Design Interview, 4. HR Interview',
+          selectedCount: 22,
+        },
+        {
+          name: 'Amazon',
+          role: 'Software Development Engineer',
+          ctc: 28,
+          year: 2024,
+          eligibility: 'B.Tech in CS/IT/ECE',
+          interviewRounds: '1. Online Assessment (Coding + Aptitude), 2. Technical Interview 1 (Data Structures), 3. Technical Interview 2 (Problem Solving), 4. Bar Raiser Round',
+          selectedCount: 18,
+        },
+      ];
+
+      toast({
+        title: 'Seeding Data',
+        description: 'Adding some dummy company data to get you started.',
+      });
+
+      dummyCompanies.forEach(companyData => {
+        if (firestore) {
+          const collectionRef = collection(firestore, 'companies');
+          const newDocRef = doc(collectionRef);
+          const dataWithId = { ...companyData, id: newDocRef.id };
+          setDocumentNonBlocking(newDocRef, dataWithId, {});
+        }
+      });
+    }
+  }, [firestore, companies, isLoading, toast]);
+
   const handleAdd = () => {
     setSelectedCompany(null);
     setIsFormOpen(true);
@@ -88,7 +136,7 @@ export default function AdminPage() {
       <Card>
         <CardHeader>
           <CardTitle>Companies</CardTitle>
-          <CardDescription>A list of all companies in the placement archive.</CardDescription>
+          <CardDescription>A list of all companies in the placement archive. Add, edit, or delete records as needed.</CardDescription>
         </CardHeader>
         <CardContent>
           <div className="border rounded-md">
@@ -148,7 +196,7 @@ export default function AdminPage() {
                 ) : (
                   <TableRow>
                     <TableCell colSpan={5} className="h-24 text-center">
-                      No companies found.
+                      No companies found. Adding dummy data...
                     </TableCell>
                   </TableRow>
                 )}
