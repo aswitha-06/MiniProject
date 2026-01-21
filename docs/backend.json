@@ -36,9 +36,9 @@
           "type": "string",
           "description": "Student's year of study (optional)."
         },
-        "adminSecret": {
+        "adminId": {
           "type": "string",
-          "description": "A secret key required for admin account creation. This field is for validation only and should not be relied upon in a production environment."
+          "description": "A secret ID required for admin account creation. This field is for validation only and should not be relied upon in a production environment."
         }
       },
       "required": [

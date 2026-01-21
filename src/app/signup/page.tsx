@@ -30,9 +30,6 @@ import {
 } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
-// In a real application, this should be an environment variable.
-const ADMIN_SECRET_KEY = "ADMIN_SECRET_KEY";
-
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email." }),
@@ -41,7 +38,7 @@ const formSchema = z.object({
   rollNumber: z.string().optional(),
   branch: z.string().optional(),
   year: z.string().optional(),
-  adminSecret: z.string().optional(),
+  adminId: z.string().optional(),
 }).superRefine((data, ctx) => {
   if (data.role === 'student') {
     if (!data.rollNumber || data.rollNumber.length < 1) {
@@ -55,8 +52,8 @@ const formSchema = z.object({
     }
   }
   if (data.role === 'admin') {
-    if (data.adminSecret !== ADMIN_SECRET_KEY) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Invalid Admin Secret Key.", path: ['adminSecret'] });
+    if (!data.adminId || data.adminId.length < 1) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Admin ID is required.", path: ['adminId'] });
     }
   }
 });
@@ -79,7 +76,7 @@ export default function SignupPage() {
       password: "",
       rollNumber: "",
       role: "student",
-      adminSecret: "",
+      adminId: "",
     },
   });
 
@@ -108,9 +105,9 @@ export default function SignupPage() {
 
         const docData: any = { ...userProfile };
         
-        // Include adminSecret only for admin creation for rule validation
+        // Include adminId only for admin creation for rule validation
         if (values.role === 'admin') {
-          docData.adminSecret = values.adminSecret;
+          docData.adminId = values.adminId;
         }
 
         const userDocRef = doc(firestore, "users", user.uid);
@@ -292,12 +289,12 @@ export default function SignupPage() {
               {selectedRole === 'admin' && (
                 <FormField
                   control={form.control}
-                  name="adminSecret"
+                  name="adminId"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Admin Secret Key</FormLabel>
+                      <FormLabel>Admin ID</FormLabel>
                       <FormControl>
-                        <Input type="password" placeholder="Enter secret key" {...field} disabled={isLoading} />
+                        <Input type="password" placeholder="Enter admin ID" {...field} disabled={isLoading} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>

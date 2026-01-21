@@ -90,7 +90,7 @@ service cloud.firestore {
                         && request.resource.data.rollNumber is string && request.resource.data.rollNumber.size() > 0
                         && request.resource.data.branch is string && request.resource.data.branch.size() > 0
                         && request.resource.data.year is string && request.resource.data.year.size() > 0
-                        && !('adminSecret' in request.resource.data)
+                        && !('adminId' in request.resource.data)
                       ) || (
                         request.resource.data.role == 'admin'
                         && request.resource.data.name is string && request.resource.data.name.size() > 0
@@ -98,7 +98,7 @@ service cloud.firestore {
                         && !('branch' in request.resource.data)
                         && !('year' in request.resource.data)
                         // WARNING: Not for production. Use a secure method like a Cloud Function to create admins.
-                        && request.resource.data.adminSecret == "ADMIN_SECRET_KEY"
+                        && request.resource.data.adminId == "ADMIN_SECRET_KEY"
                       )
                     );
       allow update: if isOwner(userId) 
