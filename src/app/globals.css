@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 @layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
   :root {
     --background: 40 90% 96%;
     --foreground: 0 0% 0%;
@@ -73,9 +77,7 @@
     --sidebar-border: 24 10% 25%;
     --sidebar-ring: 24 95% 60%;
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
