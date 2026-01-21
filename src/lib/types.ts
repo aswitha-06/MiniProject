@@ -9,15 +9,6 @@ export interface Company {
   selectedCount: number;
 }
 
-export interface Placement {
-  id: string;
-  companyName: string;
-  role: string;
-  year: number;
-  interviewRounds: string;
-  selectedCount: number;
-}
-
 export interface UserProfile {
     id: string;
     name: string;

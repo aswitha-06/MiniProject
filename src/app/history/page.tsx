@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/table";
 import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
 import { collection } from "firebase/firestore";
-import type { Placement } from "@/lib/types";
+import type { Company } from "@/lib/types";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card } from "@/components/ui/card";
 
@@ -23,7 +23,7 @@ export default function HistoryPage() {
     return collection(firestore, 'companies');
   }, [firestore]);
 
-  const { data: placements, isLoading } = useCollection<Placement>(companiesCollection);
+  const { data: placements, isLoading } = useCollection<Company>(companiesCollection);
 
   const sortedHistory = useMemo(() => {
     if (!placements) return [];
@@ -64,7 +64,7 @@ export default function HistoryPage() {
             ) : sortedHistory.length > 0 ? (
               sortedHistory.map((item) => (
                 <TableRow key={item.id}>
-                  <TableCell className="font-medium">{item.companyName}</TableCell>
+                  <TableCell className="font-medium">{item.name}</TableCell>
                   <TableCell>{item.role}</TableCell>
                   <TableCell className="text-center">{item.year}</TableCell>
                   <TableCell>{item.interviewRounds}</TableCell>
