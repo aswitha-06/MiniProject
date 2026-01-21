@@ -22,13 +22,28 @@
         "role": {
           "type": "string",
           "description": "User's role within the system (e.g., 'student', 'admin')."
+        },
+        "rollNumber": {
+          "type": "string",
+          "description": "Student's roll number."
+        },
+        "branch": {
+          "type": "string",
+          "description": "Student's academic branch."
+        },
+        "year": {
+          "type": "string",
+          "description": "Student's year of study."
         }
       },
       "required": [
         "id",
         "name",
         "email",
-        "role"
+        "role",
+        "rollNumber",
+        "branch",
+        "year"
       ]
     },
     "Company": {
