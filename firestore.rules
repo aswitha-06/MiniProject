@@ -1,0 +1,109 @@
+/**
+ * Core Philosophy:
+ * This ruleset implements a Role-Based Access Control (RBAC) model for the PlaceArchive
+ * application. Access is divided between two roles: 'student' and 'admin'. All users
+ * must be authenticated to read any data. Write access to placement data is strictly
+ * limited to users with the 'admin' role. Users can only manage their own profile document.
+ *
+ * Data Structure:
+ * The data is organized into two main top-level collections:
+ * - /users/{userId}: Stores individual user profiles, including a critical 'role'
+ *   field that governs their permissions throughout the app.
+ * - /companies/{companyId}: Stores details about company placements. This data can
+ *   be read by any authenticated user but can only be modified by administrators.
+ *
+ * Key Security Decisions:
+ * - Default Deny: All paths are closed by default. Access is granted explicitly.
+ * - Authentication Required: No unauthenticated access is permitted for any data.
+ * - User Isolation: Users can only create, read, and update their own user document.
+ *   Listing users is disallowed to prevent user data enumeration. User deletion is disabled.
+ * - Admin-Only Writes: All create, update, and delete operations on the /companies
+ *   collection are restricted to users whose role is 'admin'. This is verified by
+ *   looking up the user's role in their /users/{userId} document.
+ *
+ * Denormalization for Authorization:
+ * The user's role is stored directly on their /users/{userId} document. To authorize
+ * an admin-only action (like creating a company), the rules perform a `get()` call to
+ * the user's own profile document. This is a secure and performant pattern for RBAC,
+ * as it centralizes role management while allowing other rules to check permissions
+ * with a single, fast lookup.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // --------------------------------------------------------------------------------
+    // Helper Functions
+    // --------------------------------------------------------------------------------
+
+    /**
+     * Returns true if the user is authenticated.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * Returns true if the authenticated user's UID matches the provided userId.
+     * This is the foundation for document ownership rules.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * Checks if the requesting user has the 'admin' role by reading their
+     * user profile document.
+     */
+    function isAdmin() {
+      return isSignedIn() && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    // --------------------------------------------------------------------------------
+    // Collection Rules
+    // --------------------------------------------------------------------------------
+
+    /**
+     * @description
+     * Manages user profile documents. Users can create their own profile upon signup,
+     * and can subsequently read and update it. They cannot see or list other users'
+     * profiles, nor can they delete their own account via a direct API call.
+     * @path /users/{userId}
+     * @allow (create) An authenticated user creating their own document.
+     *   `request.auth.uid == 'user_abc'`, `create /users/user_abc`
+     * @deny (read) An authenticated user trying to read another user's profile.
+     *   `request.auth.uid == 'user_abc'`, `get /users/user_xyz`
+     * @principle
+     * Restricts access to a user's own data tree and enforces self-creation.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isOwner(userId) && resource != null && request.resource.data.id == resource.data.id;
+      allow delete: if false;
+    }
+
+    /**
+     * @description
+     * Manages company placement data. All authenticated users (students and admins)
+     * can read this information. However, only users with the 'admin' role are
+     * permitted to create, update, or delete company records.
+     * @path /companies/{companyId}
+     * @allow (list) An authenticated user with a 'student' role listing all companies.
+     *   `request.auth.uid != null`, `list /companies`
+     * @deny (create) An authenticated user with a 'student' role trying to add a company.
+     *   `get(/users/student_uid).data.role == 'student'`, `create /companies/new_co`
+     * @principle
+     * Implements Role-Based Access Control (RBAC) where reads are open to all
+     * authenticated users but writes are restricted to administrators.
+     */
+    match /companies/{companyId} {
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
+      allow create: if isAdmin() && request.resource.data.id == companyId;
+      allow update: if isAdmin() && resource != null && request.resource.data.id == resource.data.id;
+      allow delete: if isAdmin() && resource != null;
+    }
+  }
+}

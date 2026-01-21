@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the PlaceArchive system.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the User entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "role": {
+          "type": "string",
+          "description": "User's role within the system (e.g., 'student', 'admin')."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email",
+        "role"
+      ]
+    },
+    "Company": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Company",
+      "type": "object",
+      "description": "Represents a company that has participated in placements.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Company entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the company."
+        },
+        "role": {
+          "type": "string",
+          "description": "Role offered by the company during placement."
+        },
+        "ctc": {
+          "type": "number",
+          "description": "Cost to Company (CTC) offered by the company."
+        },
+        "year": {
+          "type": "number",
+          "description": "Year when the placement occurred."
+        },
+        "eligibility": {
+          "type": "string",
+          "description": "Eligibility criteria for the placement."
+        },
+        "interviewRounds": {
+          "type": "string",
+          "description": "Description of the interview rounds conducted."
+        },
+        "selectedCount": {
+          "type": "number",
+          "description": "Number of students selected by the company."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "ctc",
+        "year",
+        "eligibility",
+        "interviewRounds",
+        "selectedCount"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles, including name, email, and role. The 'role' field is used for authorization.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier for the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/companies/{companyId}",
+        "definition": {
+          "entityName": "Company",
+          "schema": {
+            "$ref": "#/backend/entities/Company"
+          },
+          "description": "Stores company details, including name, role offered, CTC, year, eligibility criteria, interview rounds, and number of students selected.",
+          "params": [
+            {
+              "name": "companyId",
+              "description": "The unique identifier for the company."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to provide a secure and scalable role-based access control system for the PlaceArchive application. It uses a combination of path-based ownership and a global roles collection to manage user roles and permissions. The key principle is **Authorization Independence**, achieved by storing the user's role in the `/users/{userId}` document, enabling rules to validate access based on the requesting user's role directly. No `get()` calls are needed, enabling Atomic operations (transactions/batches).\n\nThe `/users/{userId}` collection stores user profiles, including the user's role (`student` or `admin`). This structure enables secure authentication and authorization, as security rules can easily check a user's role when accessing any data. Students have read-only access to company data stored in the `/companies/{companyId}` collection, while admins have full CRUD access.\n\nThe structure facilitates simple and robust security rules, making it easy to debug and maintain. Since the application has two roles, it also employs a simple role-based authorization strategy. The use of dedicated collections and fields for authorization simplifies rule logic, avoiding complex conditions and potential security vulnerabilities. This enables **QAPs** as the list operations can be easily secured by checking the user's role.\n\n**Authorization Independence:** The structure avoids hierarchical authorization dependencies by storing user roles directly within the user document, eliminating the need for `get()` calls in security rules."
+  }
+}
