@@ -23,7 +23,7 @@ export interface UserProfile {
     name: string;
     email: string;
     role: 'student' | 'admin';
-    rollNumber: string;
-    branch: string;
-    year: string;
+    rollNumber?: string;
+    branch?: string;
+    year?: string;
 }

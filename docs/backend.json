@@ -21,29 +21,31 @@
         },
         "role": {
           "type": "string",
-          "description": "User's role within the system (e.g., 'student', 'admin')."
+          "description": "User's role within the system (e.g., 'student', 'admin').",
+          "enum": ["student", "admin"]
         },
         "rollNumber": {
           "type": "string",
-          "description": "Student's roll number."
+          "description": "Student's roll number (optional)."
         },
         "branch": {
           "type": "string",
-          "description": "Student's academic branch."
+          "description": "Student's academic branch (optional)."
         },
         "year": {
           "type": "string",
-          "description": "Student's year of study."
+          "description": "Student's year of study (optional)."
+        },
+        "adminSecret": {
+          "type": "string",
+          "description": "A secret key required for admin account creation. This field is for validation only and should not be relied upon in a production environment."
         }
       },
       "required": [
         "id",
         "name",
         "email",
-        "role",
-        "rollNumber",
-        "branch",
-        "year"
+        "role"
       ]
     },
     "Company": {
