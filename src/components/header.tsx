@@ -29,7 +29,7 @@ const navLinks = [
 export default function Header() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const { user, role, isLoading } = useUserRole();
+  const { user, userProfile, role, isLoading } = useUserRole();
   const auth = useAuth();
 
   const handleLogout = () => {
@@ -76,21 +76,36 @@ export default function Header() {
               <DropdownMenuTrigger asChild>
                 <Button variant="ghost" className="relative h-8 w-8 rounded-full">
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src={user.photoURL ?? ''} alt={user.displayName ?? ''} />
-                    <AvatarFallback>{user.email?.[0].toUpperCase()}</AvatarFallback>
+                    <AvatarImage src={user.photoURL ?? ''} alt={userProfile?.name ?? ''} />
+                    <AvatarFallback>{userProfile?.name?.[0].toUpperCase() ?? user.email?.[0].toUpperCase()}</AvatarFallback>
                   </Avatar>
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56" align="end" forceMount>
+              <DropdownMenuContent className="w-64" align="end" forceMount>
                 <DropdownMenuLabel className="font-normal">
                   <div className="flex flex-col space-y-1">
-                    <p className="text-sm font-medium leading-none">{user.displayName ?? 'User'}</p>
+                    <p className="text-sm font-medium leading-none">{userProfile?.name ?? 'User'}</p>
                     <p className="text-xs leading-none text-muted-foreground">
-                      {user.email}
+                      {userProfile?.email}
                     </p>
                   </div>
                 </DropdownMenuLabel>
                 <DropdownMenuSeparator />
+                {userProfile && userProfile.role === 'student' && (
+                  <>
+                    <div className="px-2 py-1.5 text-sm">
+                        <div className="grid grid-cols-2 gap-x-2 gap-y-1">
+                            <p className="text-xs text-muted-foreground">Roll No:</p>
+                            <p className="text-xs font-medium text-foreground text-right">{userProfile.rollNumber}</p>
+                            <p className="text-xs text-muted-foreground">Branch:</p>
+                            <p className="text-xs font-medium text-foreground text-right">{userProfile.branch}</p>
+                            <p className="text-xs text-muted-foreground">Year:</p>
+                            <p className="text-xs font-medium text-foreground text-right">{userProfile.year}</p>
+                        </div>
+                    </div>
+                    <DropdownMenuSeparator />
+                  </>
+                )}
                 {role === 'admin' && (
                   <DropdownMenuItem asChild>
                     <Link href="/admin">
@@ -106,7 +121,7 @@ export default function Header() {
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
-            <Button asChild variant="secondary">
+            <Button asChild variant="secondary" suppressHydrationWarning>
               <Link href="/login">Login</Link>
             </Button>
           )}
@@ -132,7 +147,7 @@ export default function Header() {
                   <SheetTrigger asChild>
                     <Button variant="ghost" size="icon">
                       <X />
-                      <span className="sr-only">Close menu</span>
+                      <span className="sr-only">Close</span>
                     </Button>
                   </SheetTrigger>
                 </div>
