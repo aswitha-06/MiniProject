@@ -24,7 +24,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { Company } from '@/lib/types';
-import { useFirestore, addDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
+import { useFirestore, setDocumentNonBlocking, updateDocumentNonBlocking } from '@/firebase';
 import { collection, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
@@ -79,30 +79,23 @@ export default function CompanyForm({ isOpen, setIsOpen, company }: CompanyFormP
     }
   }, [company, form]);
 
-  const onSubmit = async (data: CompanyFormValues) => {
+  const onSubmit = (data: CompanyFormValues) => {
     if (!firestore) return;
 
-    try {
-      if (company) {
-        // Update existing company
-        const docRef = doc(firestore, 'companies', company.id);
-        updateDocumentNonBlocking(docRef, data);
-        toast({ title: 'Success', description: 'Company details updated.' });
-      } else {
-        // Add new company
-        const collectionRef = collection(firestore, 'companies');
-        await addDocumentNonBlocking(collectionRef, data);
-        toast({ title: 'Success', description: 'New company added.' });
-      }
-      setIsOpen(false);
-    } catch (error) {
-      console.error("Error saving company:", error);
-      toast({
-        variant: 'destructive',
-        title: 'Error',
-        description: 'Failed to save company details.',
-      });
+    if (company) {
+      // Update existing company
+      const docRef = doc(firestore, 'companies', company.id);
+      updateDocumentNonBlocking(docRef, data);
+      toast({ title: 'Success', description: 'Company details updated.' });
+    } else {
+      // Add new company
+      const collectionRef = collection(firestore, 'companies');
+      const newDocRef = doc(collectionRef); // create ref with a new ID
+      const dataWithId = { ...data, id: newDocRef.id };
+      setDocumentNonBlocking(newDocRef, dataWithId, {});
+      toast({ title: 'Success', description: 'New company added.' });
     }
+    setIsOpen(false);
   };
 
   return (
