@@ -26,9 +26,8 @@ export function AuthHandler() {
         return;
       }
 
-      if (role === 'admin' && !isAdminPage) {
-        router.replace('/admin');
-      } else if (role === 'student' && isAdminPage) {
+      if (role === 'student' && isAdminPage) {
+        // If a student tries to access an admin page, redirect them.
         router.replace('/');
       }
 
