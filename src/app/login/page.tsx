@@ -1,20 +1,18 @@
 'use client';
 
 import { useState } from "react";
-import { useRouter } from 'next/navigation';
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { useAuth, initiateEmailSignIn } from "@/firebase";
+import { useAuth } from "@/firebase";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
-import { AuthError } from "firebase/auth";
+import { AuthError, signInWithEmailAndPassword } from "firebase/auth";
 
 export default function LoginPage() {
   const auth = useAuth();
-  const router = useRouter();
   const { toast } = useToast();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,6 +37,7 @@ export default function LoginPage() {
       switch (err.code) {
         case 'auth/user-not-found':
         case 'auth/wrong-password':
+        case 'auth/invalid-credential':
           errorMessage = 'Invalid email or password.';
           break;
         case 'auth/invalid-email':
@@ -58,9 +57,6 @@ export default function LoginPage() {
       setIsLoading(false);
     }
   };
-  
-  // Need to import signInWithEmailAndPassword from firebase/auth for the try/catch to work
-  const {signInWithEmailAndPassword} = require('firebase/auth');
 
   return (
     <div className="flex items-center justify-center">
