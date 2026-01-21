@@ -64,7 +64,10 @@ export default function Header() {
             <NavLink key={link.href} {...link} />
           ))}
           {role === 'admin' && (
-            <Link href="/admin" className="transition-colors text-primary-foreground/80 hover:text-primary-foreground">Admin</Link>
+            <Link href="/admin" className={cn(
+                'transition-colors text-primary-foreground/80 hover:text-primary-foreground',
+                pathname.startsWith('/admin') ? 'text-primary-foreground font-semibold' : ''
+              )}>Admin Dashboard</Link>
           )}
         </nav>
 
@@ -174,7 +177,7 @@ export default function Header() {
                         pathname.startsWith('/admin') ? 'text-primary font-semibold' : 'text-foreground/60'
                       )}
                     >
-                      Admin
+                      Admin Dashboard
                     </Link>
                   )}
                 </nav>
