@@ -80,26 +80,7 @@ service cloud.firestore {
     match /users/{userId} {
       allow get: if isOwner(userId);
       allow list: if false;
-      allow create: if isOwner(userId)
-                    && request.resource.data.id == userId
-                    && request.resource.data.email == request.auth.token.email
-                    && (
-                      (
-                        request.resource.data.role == 'student'
-                        && request.resource.data.name is string && request.resource.data.name.size() > 0
-                        && request.resource.data.rollNumber is string && request.resource.data.rollNumber.size() > 0
-                        && request.resource.data.branch is string && request.resource.data.branch.size() > 0
-                        && request.resource.data.year is string && request.resource.data.year.size() > 0
-                        && !('adminId' in request.resource.data)
-                      ) || (
-                        request.resource.data.role == 'admin'
-                        && request.resource.data.name is string && request.resource.data.name.size() > 0
-                        && request.resource.data.adminId is string && request.resource.data.adminId.size() > 0
-                        && !('rollNumber' in request.resource.data)
-                        && !('branch' in request.resource.data)
-                        && !('year' in request.resource.data)
-                      )
-                    );
+      allow create: if isOwner(userId);
       allow update: if isOwner(userId) 
                     && resource != null 
                     && request.resource.data.id == resource.data.id
