@@ -106,9 +106,7 @@ service cloud.firestore {
     match /companies/{companyId} {
       allow get: if isSignedIn();
       allow list: if isSignedIn();
-      allow create: if isAdmin();
-      allow update: if isAdmin();
-      allow delete: if isAdmin();
+      allow write: if isAdmin();
     }
   }
 }
