@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import type { Company } from '@/lib/types';
 import { useCollection, useFirestore, useMemoFirebase, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
+import { useUserRole } from '@/firebase/auth/use-user-role';
 import { collection, doc } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
@@ -38,6 +39,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 export default function AdminPage() {
   const firestore = useFirestore();
   const { toast } = useToast();
+  const { role } = useUserRole();
 
   const companiesCollectionRef = useMemoFirebase(() => firestore ? collection(firestore, 'companies') : null, [firestore]);
   const { data: companies, isLoading } = useCollection<Company>(companiesCollectionRef);
@@ -48,7 +50,8 @@ export default function AdminPage() {
   const [companyToDelete, setCompanyToDelete] = useState<Company | null>(null);
   
   useEffect(() => {
-    if (firestore && companies && companies.length === 0 && !isLoading) {
+    // Only seed data if the role is confirmed as admin and the collection is empty.
+    if (firestore && role === 'admin' && companies && companies.length === 0 && !isLoading) {
       const dummyCompanies: Omit<Company, 'id'>[] = [
         {
           name: 'Google',
@@ -93,7 +96,7 @@ export default function AdminPage() {
         }
       });
     }
-  }, [firestore, companies, isLoading, toast]);
+  }, [firestore, companies, isLoading, toast, role]);
 
   const handleAdd = () => {
     setSelectedCompany(null);
@@ -196,7 +199,7 @@ export default function AdminPage() {
                 ) : (
                   <TableRow>
                     <TableCell colSpan={5} className="h-24 text-center">
-                      No companies found. Adding dummy data...
+                      No companies found. Add a new company to get started.
                     </TableCell>
                   </TableRow>
                 )}

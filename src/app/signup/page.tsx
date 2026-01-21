@@ -102,16 +102,9 @@ export default function SignupPage() {
           userProfile.branch = values.branch;
           userProfile.year = values.year;
         }
-
-        const docData: any = { ...userProfile };
         
-        // Include adminId only for admin creation for rule validation
-        if (values.role === 'admin') {
-          docData.adminId = values.adminId;
-        }
-
         const userDocRef = doc(firestore, "users", user.uid);
-        await setDoc(userDocRef, docData, { merge: true });
+        await setDoc(userDocRef, userProfile, { merge: true });
       }
       
       toast({
