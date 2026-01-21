@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
-import { useAuth, useFirestore, setDocumentNonBlocking, type UserProfile } from "@/firebase";
+import { useAuth, useFirestore, type UserProfile } from "@/firebase";
 import { createUserWithEmailAndPassword, AuthError } from "firebase/auth";
-import { doc } from "firebase/firestore";
+import { doc, setDoc } from "firebase/firestore";
 import { Loader2 } from "lucide-react";
 import {
   Form,
@@ -111,7 +111,7 @@ export default function SignupPage() {
         }
 
         const userDocRef = doc(firestore, "users", user.uid);
-        setDocumentNonBlocking(userDocRef, docData, { merge: true });
+        await setDoc(userDocRef, docData, { merge: true });
       }
       
       toast({
