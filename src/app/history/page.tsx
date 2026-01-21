@@ -1,3 +1,6 @@
+'use client';
+
+import { useMemo } from "react";
 import {
   Table,
   TableBody,
@@ -7,10 +10,25 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { placementHistory } from "@/lib/data";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection } from "firebase/firestore";
+import type { Placement } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
+import { Card } from "@/components/ui/card";
 
 export default function HistoryPage() {
-  const sortedHistory = [...placementHistory].sort((a, b) => b.year - a.year);
+  const firestore = useFirestore();
+  const companiesCollection = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'companies');
+  }, [firestore]);
+
+  const { data: placements, isLoading } = useCollection<Placement>(companiesCollection);
+
+  const sortedHistory = useMemo(() => {
+    if (!placements) return [];
+    return [...placements].sort((a, b) => b.year - a.year);
+  }, [placements]);
 
   return (
     <div className="space-y-8">
@@ -20,7 +38,7 @@ export default function HistoryPage() {
           A detailed record of past placement drives.
         </p>
       </div>
-      <div className="border rounded-lg">
+      <Card className="border rounded-lg">
         <Table>
           <TableCaption>A list of recent company placements.</TableCaption>
           <TableHeader>
@@ -33,18 +51,34 @@ export default function HistoryPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {sortedHistory.map((item) => (
-              <TableRow key={item.id}>
-                <TableCell className="font-medium">{item.companyName}</TableCell>
-                <TableCell>{item.role}</TableCell>
-                <TableCell className="text-center">{item.year}</TableCell>
-                <TableCell>{item.interviewRounds}</TableCell>
-                <TableCell className="text-right">{item.selectedCount}</TableCell>
+            {isLoading ? (
+              [...Array(5)].map((_, i) => (
+                <TableRow key={i}>
+                  <TableCell><Skeleton className="h-5 w-32" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-24" /></TableCell>
+                  <TableCell className="text-center"><Skeleton className="h-5 w-16 mx-auto" /></TableCell>
+                  <TableCell><Skeleton className="h-5 w-48" /></TableCell>
+                  <TableCell className="text-right"><Skeleton className="h-5 w-12 ml-auto" /></TableCell>
+                </TableRow>
+              ))
+            ) : sortedHistory.length > 0 ? (
+              sortedHistory.map((item) => (
+                <TableRow key={item.id}>
+                  <TableCell className="font-medium">{item.companyName}</TableCell>
+                  <TableCell>{item.role}</TableCell>
+                  <TableCell className="text-center">{item.year}</TableCell>
+                  <TableCell>{item.interviewRounds}</TableCell>
+                  <TableCell className="text-right">{item.selectedCount}</TableCell>
+                </TableRow>
+              ))
+            ) : (
+              <TableRow>
+                <TableCell colSpan={5} className="text-center h-24">No placement history found.</TableCell>
               </TableRow>
-            ))}
+            )}
           </TableBody>
         </Table>
-      </div>
+      </Card>
     </div>
   );
 }

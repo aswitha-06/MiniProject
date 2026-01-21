@@ -5,19 +5,34 @@ import type { Company } from '@/lib/types';
 import CompanyCard from '@/components/company-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card } from '@/components/ui/card';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { collection } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 
-interface CompaniesListProps {
-  allCompanies: Company[];
-}
+export default function CompaniesList() {
+  const firestore = useFirestore();
+  const companiesCollection = useMemoFirebase(() => {
+    if (!firestore) return null;
+    return collection(firestore, 'companies');
+  }, [firestore]);
 
-export default function CompaniesList({ allCompanies }: CompaniesListProps) {
+  const { data: allCompanies, isLoading } = useCollection<Company>(companiesCollection);
+  
   const [yearFilter, setYearFilter] = useState<string>('all');
   const [roleFilter, setRoleFilter] = useState<string>('all');
 
-  const years = useMemo(() => ['all', ...Array.from(new Set(allCompanies.map(c => c.year.toString()))).sort((a,b) => b.localeCompare(a))], [allCompanies]);
-  const roles = useMemo(() => ['all', ...Array.from(new Set(allCompanies.map(c => c.role)))], [allCompanies]);
+  const years = useMemo(() => {
+    if (!allCompanies) return ['all'];
+    return ['all', ...Array.from(new Set(allCompanies.map(c => c.year.toString()))).sort((a,b) => b.localeCompare(a))];
+  }, [allCompanies]);
+  
+  const roles = useMemo(() => {
+    if (!allCompanies) return ['all'];
+    return ['all', ...Array.from(new Set(allCompanies.map(c => c.role)))];
+  }, [allCompanies]);
 
   const filteredCompanies = useMemo(() => {
+    if (!allCompanies) return [];
     return allCompanies.filter(company => {
       const yearMatch = yearFilter === 'all' || company.year.toString() === yearFilter;
       const roleMatch = roleFilter === 'all' || company.role === roleFilter;
@@ -31,7 +46,7 @@ export default function CompaniesList({ allCompanies }: CompaniesListProps) {
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
             <label htmlFor="year-filter" className="block text-sm font-medium text-foreground/80 mb-1">Filter by Year</label>
-            <Select value={yearFilter} onValueChange={setYearFilter}>
+            <Select value={yearFilter} onValueChange={setYearFilter} disabled={isLoading}>
               <SelectTrigger id="year-filter" className="w-full">
                 <SelectValue placeholder="Select Year" />
               </SelectTrigger>
@@ -44,7 +59,7 @@ export default function CompaniesList({ allCompanies }: CompaniesListProps) {
           </div>
           <div className="flex-1">
             <label htmlFor="role-filter" className="block text-sm font-medium text-foreground/80 mb-1">Filter by Role</label>
-            <Select value={roleFilter} onValueChange={setRoleFilter}>
+            <Select value={roleFilter} onValueChange={setRoleFilter} disabled={isLoading}>
               <SelectTrigger id="role-filter" className="w-full">
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
@@ -58,7 +73,21 @@ export default function CompaniesList({ allCompanies }: CompaniesListProps) {
         </div>
       </Card>
       
-      {filteredCompanies.length > 0 ? (
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {[...Array(6)].map((_, i) => (
+            <Card key={i} className="p-6 space-y-4">
+              <Skeleton className="h-6 w-3/4" />
+              <Skeleton className="h-4 w-1/2" />
+              <div className="space-y-2 pt-4">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-3/4" />
+              </div>
+            </Card>
+          ))}
+        </div>
+      ) : filteredCompanies.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCompanies.map((company) => (
             <CompanyCard key={company.id} company={company} />

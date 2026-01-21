@@ -28,7 +28,6 @@ export default function CompanySummary({ company }: CompanySummaryProps) {
 
   const handleGenerateSummary = async () => {
     if (summary) {
-      // Summary already generated, just show it
       setIsOpen(true);
       return;
     }
@@ -38,7 +37,7 @@ export default function CompanySummary({ company }: CompanySummaryProps) {
     try {
       const result = await summarizeCompanyPlacementHistory({
         companyName: company.name,
-        placementHistory: company.placementHistory,
+        placementHistory: company.interviewRounds,
       });
       setSummary(result);
     } catch (error) {
@@ -48,7 +47,7 @@ export default function CompanySummary({ company }: CompanySummaryProps) {
         title: 'Error',
         description: 'Failed to generate placement summary. Please try again.',
       });
-      setIsOpen(false); // Close dialog on error
+      setIsOpen(false);
     } finally {
       setIsLoading(false);
     }

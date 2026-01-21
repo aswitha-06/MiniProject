@@ -23,9 +23,9 @@ export default function CompanyCard({ company }: CompanyCardProps) {
         <CardDescription>{company.role}</CardDescription>
       </CardHeader>
       <CardContent className="flex-grow space-y-3">
-        <InfoRow icon={IndianRupee} text={`${company.ctc}`} />
+        <InfoRow icon={IndianRupee} text={`${company.ctc} LPA`} />
         <InfoRow icon={Calendar} text={`${company.year}`} />
-        <InfoRow icon={Users} text={`${company.studentsSelected} students selected`} />
+        <InfoRow icon={Users} text={`${company.selectedCount} students selected`} />
       </CardContent>
       <CardFooter className="flex justify-between items-center">
          <Badge variant="secondary">{company.role}</Badge>

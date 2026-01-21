@@ -1,18 +1,26 @@
 export interface Company {
-  id: number;
+  id: string;
   name: string;
   role: string;
-  ctc: string;
+  ctc: number;
   year: number;
-  studentsSelected: number;
-  placementHistory: string;
+  eligibility: string;
+  interviewRounds: string;
+  selectedCount: number;
 }
 
 export interface Placement {
-  id: number;
-  companyName:string;
+  id: string;
+  companyName: string;
   role: string;
   year: number;
   interviewRounds: string;
   selectedCount: number;
+}
+
+export interface UserProfile {
+    id: string;
+    name: string;
+    email: string;
+    role: 'student' | 'admin';
 }

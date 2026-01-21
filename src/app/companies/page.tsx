@@ -1,4 +1,3 @@
-import { companies } from "@/lib/data";
 import CompaniesList from "./companies-list";
 
 export default function CompaniesPage() {
@@ -10,7 +9,7 @@ export default function CompaniesPage() {
           Find information about companies that have visited our campus.
         </p>
       </div>
-      <CompaniesList allCompanies={companies} />
+      <CompaniesList />
     </div>
   );
 }
