@@ -1,11 +1,11 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import type { Company } from '@/lib/types';
 import CompanyCard from '@/components/company-card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { useCollection, useFirestore, useMemoFirebase, deleteDocumentNonBlocking, setDocumentNonBlocking } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, deleteDocumentNonBlocking } from '@/firebase';
 import { useUserRole } from '@/firebase/auth/use-user-role';
 import { collection, doc } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -32,13 +32,46 @@ import {
 import CompanyForm from '@/components/admin/company-form';
 import { useToast } from '@/hooks/use-toast';
 
+const DUMMY_COMPANIES: Company[] = [
+  {
+    id: 'dummy-google',
+    name: 'Google',
+    role: 'Software Engineer',
+    ctc: 30,
+    year: 2023,
+    eligibility: 'CGPA > 8.0, No backlogs',
+    interviewRounds: '1. Online Assessment, 2. Technical Interview 1, 3. Technical Interview 2, 4. Googliness & Leadership',
+    selectedCount: 15,
+  },
+  {
+    id: 'dummy-microsoft',
+    name: 'Microsoft',
+    role: 'SDE-1',
+    ctc: 25,
+    year: 2023,
+    eligibility: 'CGPA > 7.5, All branches',
+    interviewRounds: '1. Online Coding Round, 2. Technical Interview (DSA), 3. System Design Interview, 4. HR Interview',
+    selectedCount: 22,
+  },
+  {
+    id: 'dummy-amazon',
+    name: 'Amazon',
+    role: 'Software Development Engineer',
+    ctc: 28,
+    year: 2024,
+    eligibility: 'B.Tech in CS/IT/ECE',
+    interviewRounds: '1. Online Assessment (Coding + Aptitude), 2. Technical Interview 1 (Data Structures), 3. Technical Interview 2 (Problem Solving), 4. Bar Raiser Round',
+    selectedCount: 18,
+  },
+];
+
+
 export default function CompaniesList() {
   const firestore = useFirestore();
   const { toast } = useToast();
   const { user, role, isLoading: isUserLoading } = useUserRole();
   
   const companiesCollection = useMemoFirebase(() => {
-    // Only fetch if user is logged in.
     if (!firestore || !user) return null;
     return collection(firestore, 'companies');
   }, [firestore, user]);
@@ -47,7 +80,7 @@ export default function CompaniesList() {
   
   const isLoading = isUserLoading || (user && isDataLoading);
   
-  // State for filters (student view)
+  // State for filters
   const [yearFilter, setYearFilter] = useState<string>('all');
   const [roleFilter, setRoleFilter] = useState<string>('all');
 
@@ -56,55 +89,6 @@ export default function CompaniesList() {
   const [isAlertOpen, setIsAlertOpen] = useState(false);
   const [selectedCompany, setSelectedCompany] = useState<Company | null>(null);
   const [companyToDelete, setCompanyToDelete] = useState<Company | null>(null);
-
-  // Data seeding for admin
-  useEffect(() => {
-    if (firestore && role === 'admin' && allCompanies && allCompanies.length === 0 && !isLoading) {
-      const dummyCompanies: Omit<Company, 'id'>[] = [
-        {
-          name: 'Google',
-          role: 'Software Engineer',
-          ctc: 30,
-          year: 2023,
-          eligibility: 'CGPA > 8.0, No backlogs',
-          interviewRounds: '1. Online Assessment, 2. Technical Interview 1, 3. Technical Interview 2, 4. Googliness & Leadership',
-          selectedCount: 15,
-        },
-        {
-          name: 'Microsoft',
-          role: 'SDE-1',
-          ctc: 25,
-          year: 2023,
-          eligibility: 'CGPA > 7.5, All branches',
-          interviewRounds: '1. Online Coding Round, 2. Technical Interview (DSA), 3. System Design Interview, 4. HR Interview',
-          selectedCount: 22,
-        },
-        {
-          name: 'Amazon',
-          role: 'Software Development Engineer',
-          ctc: 28,
-          year: 2024,
-          eligibility: 'B.Tech in CS/IT/ECE',
-          interviewRounds: '1. Online Assessment (Coding + Aptitude), 2. Technical Interview 1 (Data Structures), 3. Technical Interview 2 (Problem Solving), 4. Bar Raiser Round',
-          selectedCount: 18,
-        },
-      ];
-
-      toast({
-        title: 'Seeding Data',
-        description: 'Adding some dummy company data for the admin view.',
-      });
-
-      dummyCompanies.forEach(companyData => {
-        if (firestore) {
-          const collectionRef = collection(firestore, 'companies');
-          const newDocRef = doc(collectionRef);
-          const dataWithId = { ...companyData, id: newDocRef.id };
-          setDocumentNonBlocking(newDocRef, dataWithId, {});
-        }
-      });
-    }
-  }, [firestore, allCompanies, isLoading, toast, role]);
 
   // Admin handlers
   const handleAdd = () => {
@@ -132,33 +116,38 @@ export default function CompaniesList() {
     setCompanyToDelete(null);
   };
   
-  // Memoized data for student view
+  const companiesToDisplay = useMemo(() => {
+    // For admins, always show live data from firestore. They manage the real data.
+    if (role === 'admin') {
+        return allCompanies ?? [];
+    }
+
+    // For students and logged-out users, show live data if available, otherwise show dummy data.
+    if (allCompanies && allCompanies.length > 0) {
+        return allCompanies;
+    }
+
+    return DUMMY_COMPANIES;
+  }, [allCompanies, role]);
+
   const years = useMemo(() => {
-    if (!allCompanies) return ['all'];
-    return ['all', ...Array.from(new Set(allCompanies.map(c => c.year.toString()))).sort((a,b) => b.localeCompare(a))];
-  }, [allCompanies]);
+    return ['all', ...Array.from(new Set(companiesToDisplay.map(c => c.year.toString()))).sort((a,b) => b.localeCompare(a))];
+  }, [companiesToDisplay]);
   
   const roles = useMemo(() => {
-    if (!allCompanies) return ['all'];
-    return ['all', ...Array.from(new Set(allCompanies.map(c => c.role)))];
-  }, [allCompanies]);
+    return ['all', ...Array.from(new Set(companiesToDisplay.map(c => c.role)))];
+  }, [companiesToDisplay]);
 
   const filteredCompanies = useMemo(() => {
-    if (!allCompanies) return [];
-    return allCompanies.filter(company => {
+    // Admins see the unfiltered list in the table, so this is for the student/public view.
+    if (role === 'admin') return [];
+
+    return companiesToDisplay.filter(company => {
       const yearMatch = yearFilter === 'all' || company.year.toString() === yearFilter;
       const roleMatch = roleFilter === 'all' || company.role === roleFilter;
       return yearMatch && roleMatch;
     });
-  }, [allCompanies, yearFilter, roleFilter]);
-
-  if (!user && !isLoading) {
-    return (
-      <div className="text-center py-16">
-          <p className="text-lg text-foreground/70">Please log in to view company information.</p>
-      </div>
-    );
-  }
+  }, [companiesToDisplay, yearFilter, roleFilter, role]);
 
   // ADMIN VIEW
   if (role === 'admin') {
@@ -267,14 +256,14 @@ export default function CompaniesList() {
     );
   }
 
-  // STUDENT VIEW
+  // STUDENT & LOGGED-OUT VIEW
   return (
     <div>
       <Card className="p-4 mb-8">
         <div className="flex flex-col sm:flex-row gap-4">
           <div className="flex-1">
             <label htmlFor="year-filter" className="block text-sm font-medium text-foreground/80 mb-1">Filter by Year</label>
-            <Select value={yearFilter} onValueChange={setYearFilter} disabled={isLoading || !user}>
+            <Select value={yearFilter} onValueChange={setYearFilter} disabled={isLoading && !!user}>
               <SelectTrigger id="year-filter" className="w-full">
                 <SelectValue placeholder="Select Year" />
               </SelectTrigger>
@@ -287,7 +276,7 @@ export default function CompaniesList() {
           </div>
           <div className="flex-1">
             <label htmlFor="role-filter" className="block text-sm font-medium text-foreground/80 mb-1">Filter by Role</label>
-            <Select value={roleFilter} onValueChange={setRoleFilter} disabled={isLoading || !user}>
+            <Select value={roleFilter} onValueChange={setRoleFilter} disabled={isLoading && !!user}>
               <SelectTrigger id="role-filter" className="w-full">
                 <SelectValue placeholder="Select Role" />
               </SelectTrigger>
@@ -301,7 +290,7 @@ export default function CompaniesList() {
         </div>
       </Card>
       
-      {isLoading ? (
+      {isLoading && !!user ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[...Array(6)].map((_, i) => (
             <Card key={i} className="p-6 space-y-4">
