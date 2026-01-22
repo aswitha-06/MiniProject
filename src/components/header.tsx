@@ -63,12 +63,6 @@ export default function Header() {
           {navLinks.map((link) => (
             <NavLink key={link.href} {...link} />
           ))}
-          {role === 'admin' && (
-            <Link href="/companies" className={cn(
-                'transition-colors text-primary-foreground/80 hover:text-primary-foreground',
-                pathname.startsWith('/companies') ? 'text-primary-foreground font-semibold' : ''
-              )}>Admin Dashboard</Link>
-          )}
         </nav>
 
         <div className="hidden md:flex items-center gap-4">
@@ -168,18 +162,6 @@ export default function Header() {
                       {link.label}
                     </Link>
                   ))}
-                  {role === 'admin' && (
-                     <Link
-                      href="/companies"
-                      onClick={() => setIsMobileMenuOpen(false)}
-                      className={cn(
-                        'transition-colors hover:text-primary',
-                        pathname.startsWith('/companies') ? 'text-primary font-semibold' : 'text-foreground/60'
-                      )}
-                    >
-                      Admin Dashboard
-                    </Link>
-                  )}
                 </nav>
                  {user ? (
                    <Button onClick={() => { handleLogout(); setIsMobileMenuOpen(false); }}>Logout</Button>
