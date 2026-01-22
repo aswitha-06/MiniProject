@@ -64,9 +64,9 @@ export default function Header() {
             <NavLink key={link.href} {...link} />
           ))}
           {role === 'admin' && (
-            <Link href="/admin" className={cn(
+            <Link href="/companies" className={cn(
                 'transition-colors text-primary-foreground/80 hover:text-primary-foreground',
-                pathname.startsWith('/admin') ? 'text-primary-foreground font-semibold' : ''
+                pathname.startsWith('/companies') ? 'text-primary-foreground font-semibold' : ''
               )}>Admin Dashboard</Link>
           )}
         </nav>
@@ -111,7 +111,7 @@ export default function Header() {
                 )}
                 {role === 'admin' && (
                   <DropdownMenuItem asChild>
-                    <Link href="/admin">
+                    <Link href="/companies">
                       <LayoutDashboard className="mr-2 h-4 w-4" />
                       <span>Dashboard</span>
                     </Link>
@@ -170,11 +170,11 @@ export default function Header() {
                   ))}
                   {role === 'admin' && (
                      <Link
-                      href="/admin"
+                      href="/companies"
                       onClick={() => setIsMobileMenuOpen(false)}
                       className={cn(
                         'transition-colors hover:text-primary',
-                        pathname.startsWith('/admin') ? 'text-primary font-semibold' : 'text-foreground/60'
+                        pathname.startsWith('/companies') ? 'text-primary font-semibold' : 'text-foreground/60'
                       )}
                     >
                       Admin Dashboard
