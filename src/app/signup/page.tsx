@@ -32,7 +32,12 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email." }),
+  email: z.string().email({ message: "Please enter a valid email." }).refine(
+    (email) => email.endsWith("@srit.ac.in"),
+    {
+      message: "Only college emails are allowed. Please use your official college email to sign up.",
+    }
+  ),
   password: z.string().min(6, { message: "Password must be at least 6 characters." }),
   role: z.enum(["student", "admin"], { required_error: "Please select a role." }),
   rollNumber: z.string().optional(),
@@ -195,7 +200,7 @@ export default function SignupPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="user@example.com" {...field} disabled={isLoading} />
+                      <Input placeholder="user@srit.ac.in" {...field} disabled={isLoading} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
