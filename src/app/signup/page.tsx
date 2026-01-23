@@ -234,7 +234,7 @@ export default function SignupPage() {
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder="Select a branch" />
-                            </Trigger>
+                            </SelectTrigger>
                           </FormControl>
                           <SelectContent>
                             {branches.map(branch => (
