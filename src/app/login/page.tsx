@@ -22,6 +22,9 @@ export default function LoginPage() {
   const [studentEmail, setStudentEmail] = useState('');
   const [studentPassword, setStudentPassword] = useState('');
   
+  const [alumniEmail, setAlumniEmail] = useState('');
+  const [alumniPassword, setAlumniPassword] = useState('');
+
   const [adminPassword, setAdminPassword] = useState('');
 
   const [isLoading, setIsLoading] = useState(false);
@@ -99,8 +102,8 @@ export default function LoginPage() {
             case 'auth/user-not-found':
             case 'auth/wrong-password':
             case 'auth/invalid-credential':
-            toastMessage = 'Invalid admin credentials. If you have not created the admin account yet, please use the signup page first.';
-            formError = 'Invalid admin credentials. If you have not created the admin account yet, please use the signup page first.';
+              toastMessage = 'Invalid credentials. Please check your email and password.';
+              formError = 'Invalid credentials. Please check your email and password.';
             break;
             case 'auth/invalid-email':
             toastMessage = 'Invalid Email';
@@ -128,6 +131,11 @@ export default function LoginPage() {
       handleLogin(studentEmail, studentPassword);
   }
 
+  const onAlumniSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      handleLogin(alumniEmail, alumniPassword);
+  }
+
   const onAdminSubmit = (e: React.FormEvent) => {
       e.preventDefault();
       handleLogin('tpo@srit.ac.in', adminPassword);
@@ -136,8 +144,9 @@ export default function LoginPage() {
   return (
     <div className="flex items-center justify-center">
       <Tabs defaultValue="student" className="w-full max-w-sm" onValueChange={() => setError(null)}>
-        <TabsList className="grid w-full grid-cols-2">
+        <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="student">Student</TabsTrigger>
+            <TabsTrigger value="alumni">Alumni</TabsTrigger>
             <TabsTrigger value="admin">Admin</TabsTrigger>
         </TabsList>
         <TabsContent value="student">
@@ -186,15 +195,56 @@ export default function LoginPage() {
                             Sign up
                         </Link>
                     </div>
-                    <div className="relative w-full flex items-center justify-center my-2">
-                        <div className="absolute inset-0 flex items-center">
-                            <span className="w-full border-t"></span>
-                        </div>
-                        <span className="relative px-2 bg-card text-xs text-muted-foreground">OR</span>
+                </CardFooter>
+                </form>
+            </Card>
+        </TabsContent>
+        <TabsContent value="alumni">
+             <Card>
+                <form onSubmit={onAlumniSubmit}>
+                <CardHeader>
+                    <CardTitle className="text-2xl font-headline">Alumni Login</CardTitle>
+                    <CardDescription>
+                        Enter your credentials to access the alumni portal.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                    <div className="grid gap-2">
+                    <Label htmlFor="alumni-email">Email</Label>
+                    <Input 
+                        id="alumni-email" 
+                        type="email" 
+                        placeholder="you@example.com"
+                        required 
+                        value={alumniEmail}
+                        onChange={(e) => setAlumniEmail(e.target.value)}
+                        disabled={isLoading}
+                    />
                     </div>
-                    <Button variant="outline" className="w-full" asChild>
-                        <Link href="/alumni">Alumni Portal</Link>
+                    <div className="grid gap-2">
+                    <Label htmlFor="alumni-password">Password</Label>
+                    <Input 
+                        id="alumni-password" 
+                        type="password" 
+                        required 
+                        value={alumniPassword}
+                        onChange={(e) => setAlumniPassword(e.target.value)}
+                        disabled={isLoading}
+                    />
+                    </div>
+                    {error && <p className="text-sm text-destructive">{error}</p>}
+                </CardContent>
+                <CardFooter className="flex flex-col gap-4">
+                    <Button className="w-full" type="submit" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Sign In
                     </Button>
+                    <div className="text-xs text-center text-gray-700 space-x-2">
+                        <span>Don't have an alumni account?</span>
+                        <Link href="/signup" className="text-primary hover:underline">
+                            Sign up
+                        </Link>
+                    </div>
                 </CardFooter>
                 </form>
             </Card>
@@ -204,6 +254,7 @@ export default function LoginPage() {
                 <form onSubmit={onAdminSubmit}>
                 <CardHeader>
                     <CardTitle className="text-2xl font-headline">Admin Login</CardTitle>
+
                     <CardDescription>
                      Enter the admin password to access the dashboard.
                     </CardDescription>
