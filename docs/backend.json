@@ -21,8 +21,8 @@
         },
         "role": {
           "type": "string",
-          "description": "User's role within the system (e.g., 'student', 'admin').",
-          "enum": ["student", "admin"]
+          "description": "User's role within the system (e.g., 'student', 'admin', 'alumni').",
+          "enum": ["student", "admin", "alumni"]
         },
         "rollNumber": {
           "type": "string",
@@ -93,6 +93,58 @@
         "interviewRounds",
         "selectedCount"
       ]
+    },
+    "AlumniContribution": {
+      "title": "Alumni Contribution",
+      "type": "object",
+      "description": "Represents feedback and materials submitted by an alumnus for a specific company.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "companyId": {
+          "type": "string"
+        },
+        "companyName": {
+          "type": "string"
+        },
+        "alumniUserId": {
+          "type": "string"
+        },
+        "alumniName": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "suggestion": {
+          "type": "string"
+        },
+        "resumeUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "referenceLinks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "companyId",
+        "companyName",
+        "alumniUserId",
+        "alumniName",
+        "description",
+        "suggestion",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -130,6 +182,22 @@
             {
               "name": "companyId",
               "description": "The unique identifier for the company."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/alumniContributions/{contributionId}",
+        "definition": {
+          "entityName": "AlumniContribution",
+          "schema": {
+            "$ref": "#/backend/entities/AlumniContribution"
+          },
+          "description": "Stores alumni contributions for companies, including descriptions, suggestions, and links to uploaded resumes.",
+          "params": [
+            {
+              "name": "contributionId",
+              "description": "The unique identifier for the alumni contribution."
             }
           ]
         }

@@ -141,7 +141,7 @@ export default function SignupPage() {
             <CardHeader>
               <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
               <CardDescription>
-                Create an account using your official college email.
+                Create a student account using your official college email.<br/>To create the admin account, use tpo@srit.ac.in
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
@@ -234,7 +234,7 @@ export default function SignupPage() {
                           <FormControl>
                             <SelectTrigger>
                               <SelectValue placeholder="Select a branch" />
-                            </SelectTrigger>
+                            </Trigger>
                           </FormControl>
                           <SelectContent>
                             {branches.map(branch => (
@@ -251,18 +251,26 @@ export default function SignupPage() {
               
               {error && <p className="text-sm text-destructive">{error}</p>}
             </CardContent>
-            <CardFooter className="flex flex-col">
+            <CardFooter className="flex flex-col gap-4">
               <Button className="w-full" type="submit" disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Create Account
               </Button>
-               <p className="mt-4 text-xs text-center text-gray-700">
-                {" "}
-                Already have an account?{" "}
+               <div className="text-xs text-center text-gray-700 space-x-2">
+                <span>Already have an account?</span>
                 <Link href="/login" className=" text-primary hover:underline">
                   Log in
                 </Link>
-              </p>
+              </div>
+              <div className="relative w-full flex items-center justify-center my-2">
+                <div className="absolute inset-0 flex items-center">
+                    <span className="w-full border-t"></span>
+                </div>
+                <span className="relative px-2 bg-card text-xs text-muted-foreground">OR</span>
+              </div>
+              <Button variant="outline" className="w-full" asChild>
+                  <Link href="/alumni">Alumni Portal</Link>
+              </Button>
             </CardFooter>
           </form>
         </Form>

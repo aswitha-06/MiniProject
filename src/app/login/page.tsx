@@ -99,8 +99,8 @@ export default function LoginPage() {
             case 'auth/user-not-found':
             case 'auth/wrong-password':
             case 'auth/invalid-credential':
-            toastMessage = 'Invalid credentials.';
-            formError = 'Invalid credentials. Please double-check and try again.';
+            toastMessage = 'Invalid admin credentials. If you have not created the admin account yet, please use the signup page first.';
+            formError = 'Invalid admin credentials. If you have not created the admin account yet, please use the signup page first.';
             break;
             case 'auth/invalid-email':
             toastMessage = 'Invalid Email';
@@ -175,18 +175,26 @@ export default function LoginPage() {
                     </div>
                     {error && <p className="text-sm text-destructive">{error}</p>}
                 </CardContent>
-                <CardFooter className="flex flex-col">
+                <CardFooter className="flex flex-col gap-4">
                     <Button className="w-full" type="submit" disabled={isLoading}>
                     {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                     Sign In
                     </Button>
-                    <p className="mt-4 text-xs text-center text-gray-700">
-                    {" "}
-                    Don't have an account?{" "}
-                    <Link href="/signup" className="text-primary hover:underline">
-                        Sign up
-                    </Link>
-                    </p>
+                    <div className="text-xs text-center text-gray-700 space-x-2">
+                        <span>Don't have an account?</span>
+                        <Link href="/signup" className="text-primary hover:underline">
+                            Sign up
+                        </Link>
+                    </div>
+                    <div className="relative w-full flex items-center justify-center my-2">
+                        <div className="absolute inset-0 flex items-center">
+                            <span className="w-full border-t"></span>
+                        </div>
+                        <span className="relative px-2 bg-card text-xs text-muted-foreground">OR</span>
+                    </div>
+                    <Button variant="outline" className="w-full" asChild>
+                        <Link href="/alumni">Alumni Portal</Link>
+                    </Button>
                 </CardFooter>
                 </form>
             </Card>
