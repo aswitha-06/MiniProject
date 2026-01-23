@@ -34,25 +34,33 @@ export default function LoginPage() {
       // Redirection is handled by AuthHandler
     } catch (e) {
       const err = e as AuthError;
-      let errorMessage = "An unknown error occurred.";
+      let toastMessage = 'Failed to log in. Please try again.';
+      let formError = "An unknown error occurred.";
+
       switch (err.code) {
         case 'auth/user-not-found':
         case 'auth/wrong-password':
         case 'auth/invalid-credential':
-          errorMessage = 'Invalid email or password.';
+          toastMessage = 'Invalid email or password.';
+          formError = 'Invalid email or password. Please double-check your credentials.';
+          if (email.trim().toLowerCase() === 'tpo@srit.ac.in') {
+            formError = 'Invalid admin credentials. If you have not created the admin account yet, please go to the Sign Up page first.';
+          }
           break;
         case 'auth/invalid-email':
-          errorMessage = 'Please enter a valid email address.';
+          toastMessage = 'Invalid Email';
+          formError = 'Please enter a valid email address.';
           break;
         default:
-          errorMessage = 'Failed to log in. Please try again.';
+          formError = 'Failed to log in. Please try again.';
           break;
       }
-      setError(errorMessage);
+      
+      setError(formError);
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: errorMessage,
+        description: toastMessage,
       });
     } finally {
       setIsLoading(false);

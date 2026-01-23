@@ -141,7 +141,7 @@ export default function SignupPage() {
             <CardHeader>
               <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
               <CardDescription>
-                Create an account to get started. Admins should use the designated TPO email.
+                Create a student account with your college email. To create the admin account, use the email `tpo@srit.ac.in`.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
