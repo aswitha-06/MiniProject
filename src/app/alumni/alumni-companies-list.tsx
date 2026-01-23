@@ -2,22 +2,27 @@
 
 import { useMemo } from 'react';
 import type { Company } from '@/lib/types';
-import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
 import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card } from '@/components/ui/card';
 import AlumniCompanyCard from './alumni-company-card';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
 
 export default function AlumniCompaniesList() {
   const firestore = useFirestore();
+  const { user, isUserLoading } = useUser();
 
   const companiesCollection = useMemoFirebase(() => {
-    if (!firestore) return null;
+    if (!firestore || !user) return null;
     return collection(firestore, 'companies');
-  }, [firestore]);
+  }, [firestore, user]);
 
-  const { data: allCompanies, isLoading } = useCollection<Company>(companiesCollection);
+  const { data: allCompanies, isLoading: isDataLoading } = useCollection<Company>(companiesCollection);
   
+  const isLoading = isUserLoading || (user && isDataLoading);
+
   const sortedCompanies = useMemo(() => {
     if (!allCompanies) return [];
     return [...allCompanies].sort((a, b) => a.name.localeCompare(b.name));
@@ -40,6 +45,18 @@ export default function AlumniCompaniesList() {
     );
   }
   
+  if (!user) {
+    return (
+      <Card className="text-center py-16">
+          <h3 className="text-xl font-semibold">Please Log In</h3>
+          <p className="mt-2 text-lg text-foreground/70">You need to be logged in to view companies and contribute.</p>
+          <Button asChild className="mt-4">
+              <Link href="/login">Go to Login</Link>
+          </Button>
+      </Card>
+    )
+  }
+
   return (
     <div>
       {sortedCompanies.length > 0 ? (
