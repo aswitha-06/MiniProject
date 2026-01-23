@@ -32,6 +32,7 @@ import {
 import CompanyForm from '@/components/admin/company-form';
 import { useToast } from '@/hooks/use-toast';
 import AlumniCompanyCard from '@/app/alumni/alumni-company-card';
+import CompanySummary from '@/components/company-summary';
 
 const DUMMY_COMPANIES: Company[] = [
   {
@@ -205,6 +206,7 @@ export default function CompaniesList() {
                         <TableCell>{company.year}</TableCell>
                         <TableCell className="text-right">
                           <div className="flex gap-2 justify-end">
+                            <CompanySummary company={company} />
                             <Button variant="outline" size="sm" onClick={() => handleEdit(company)}>
                               <Edit className="mr-2 h-4 w-4" />
                               Edit
