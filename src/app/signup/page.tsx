@@ -28,8 +28,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
+// Updated schema for student-only signup
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   email: z.string().email({ message: "Please enter a valid email." }).refine(
@@ -39,29 +39,24 @@ const formSchema = z.object({
     }
   ),
   password: z.string().min(6, { message: "Password must be at least 6 characters." }),
-  role: z.enum(["student", "admin"], { required_error: "Please select a role." }),
   rollNumber: z.string().optional(),
   branch: z.string().optional(),
   year: z.string().optional(),
-  adminId: z.string().optional(),
 }).superRefine((data, ctx) => {
-  if (data.role === 'student') {
-    if (!data.rollNumber || data.rollNumber.length < 1) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Roll number is required.", path: ['rollNumber'] });
+    // Student fields are only required if the email is not the admin email
+    if (data.email !== 'tpo@srit.ac.in') {
+        if (!data.rollNumber || data.rollNumber.length < 1) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Roll number is required.", path: ['rollNumber'] });
+        }
+        if (!data.branch) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select a branch.", path: ['branch'] });
+        }
+        if (!data.year) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select a year.", path: ['year'] });
+        }
     }
-    if (!data.branch) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select a branch.", path: ['branch'] });
-    }
-    if (!data.year) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Please select a year.", path: ['year'] });
-    }
-  }
-  if (data.role === 'admin') {
-    if (!data.adminId || data.adminId.length < 1) {
-      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Admin ID is required.", path: ['adminId'] });
-    }
-  }
 });
+
 
 const branches = ["CSE", "CSM", "CAD", "CIV", "MEC", "ECE", "EEE"];
 const years = ["1", "2", "3", "4"];
@@ -80,12 +75,10 @@ export default function SignupPage() {
       email: "",
       password: "",
       rollNumber: "",
-      role: "student",
-      adminId: "",
     },
   });
 
-  const selectedRole = form.watch("role");
+  const emailValue = form.watch("email");
 
   async function onSubmit(values: z.infer<typeof formSchema>) {
     setIsLoading(true);
@@ -95,14 +88,15 @@ export default function SignupPage() {
       const user = userCredential.user;
 
       if (user && firestore) {
+        const isAmin = values.email === 'tpo@srit.ac.in';
         const userProfile: UserProfile = {
           id: user.uid,
           name: values.name,
           email: values.email,
-          role: values.role,
+          role: isAmin ? 'admin' : 'student',
         };
 
-        if (values.role === 'student') {
+        if (!isAmin) {
           userProfile.rollNumber = values.rollNumber;
           userProfile.branch = values.branch;
           userProfile.year = values.year;
@@ -144,42 +138,10 @@ export default function SignupPage() {
             <CardHeader>
               <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
               <CardDescription>
-                Create your account to get started.
+                Create an account to get started. Admins should use the designated TPO email.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
-               <FormField
-                control={form.control}
-                name="role"
-                render={({ field }) => (
-                  <FormItem className="space-y-3">
-                    <FormLabel>Sign up as...</FormLabel>
-                    <FormControl>
-                      <RadioGroup
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                        className="flex space-x-4"
-                        disabled={isLoading}
-                      >
-                        <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="student" />
-                          </FormControl>
-                          <FormLabel className="font-normal">Student</FormLabel>
-                        </FormItem>
-                        <FormItem className="flex items-center space-x-2 space-y-0">
-                          <FormControl>
-                            <RadioGroupItem value="admin" />
-                          </FormControl>
-                          <FormLabel className="font-normal">Admin</FormLabel>
-                        </FormItem>
-                      </RadioGroup>
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-
               <FormField
                 control={form.control}
                 name="name"
@@ -220,7 +182,7 @@ export default function SignupPage() {
                 )}
               />
 
-              {selectedRole === 'student' && (
+              {emailValue !== 'tpo@srit.ac.in' && (
                 <>
                   <div className="grid md:grid-cols-2 gap-4">
                     <FormField
@@ -284,22 +246,6 @@ export default function SignupPage() {
                 </>
               )}
               
-              {selectedRole === 'admin' && (
-                <FormField
-                  control={form.control}
-                  name="adminId"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>Admin ID</FormLabel>
-                      <FormControl>
-                        <Input type="password" placeholder="Enter admin ID" {...field} disabled={isLoading} />
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
-              )}
-
               {error && <p className="text-sm text-destructive">{error}</p>}
             </CardContent>
             <CardFooter className="flex flex-col">
