@@ -31,6 +31,7 @@ import {
 } from '@/components/ui/alert-dialog';
 import CompanyForm from '@/components/admin/company-form';
 import { useToast } from '@/hooks/use-toast';
+import AlumniCompanyCard from '@/app/alumni/alumni-company-card';
 
 const DUMMY_COMPANIES: Company[] = [
   {
@@ -310,7 +311,9 @@ export default function CompaniesList() {
       ) : filteredCompanies.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredCompanies.map((company) => (
-            <CompanyCard key={company.id} company={company} />
+            role === 'alumni' 
+              ? <AlumniCompanyCard key={company.id} company={company} />
+              : <CompanyCard key={company.id} company={company} />
           ))}
         </div>
       ) : (

@@ -29,7 +29,7 @@ export default function AlumniCompanyCard({ company }: AlumniCompanyCardProps) {
         <CardFooter>
           <Button className="w-full" onClick={() => setIsFormOpen(true)}>
             <Edit className="mr-2 h-4 w-4" />
-            Add Your Insights
+            Edit
           </Button>
         </CardFooter>
       </Card>
