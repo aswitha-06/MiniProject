@@ -32,11 +32,14 @@ import {
 // Updated schema for student-only signup
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
-  email: z.string().email({ message: "Please enter a valid email." }).refine(
-    (email) => email.endsWith("@srit.ac.in"),
-    {
-      message: "Only college emails are allowed. Please use your official college email to sign up.",
-    }
+  email: z.preprocess(
+    (val) => (typeof val === 'string' ? val.trim().toLowerCase() : val),
+    z.string().email({ message: "Please enter a valid email." }).refine(
+      (email) => email.endsWith("@srit.ac.in"),
+      {
+        message: "Only college emails are allowed. Please use your official college email to sign up.",
+      }
+    )
   ),
   password: z.string().min(6, { message: "Password must be at least 6 characters." }),
   rollNumber: z.string().optional(),

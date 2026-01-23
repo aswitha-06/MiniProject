@@ -25,7 +25,8 @@ export default function LoginPage() {
     setError(null);
 
     try {
-      await signInWithEmailAndPassword(auth, email, password);
+      const sanitizedEmail = email.trim().toLowerCase();
+      await signInWithEmailAndPassword(auth, sanitizedEmail, password);
       toast({
         title: "Success",
         description: "Logged in successfully. Redirecting...",
