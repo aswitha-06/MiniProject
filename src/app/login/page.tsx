@@ -6,15 +6,17 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
-import { useAuth } from "@/firebase";
+import { useAuth, useFirestore } from "@/firebase";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
-import { AuthError, signInWithEmailAndPassword } from "firebase/auth";
+import { AuthError, signInWithEmailAndPassword, createUserWithEmailAndPassword } from "firebase/auth";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { doc, setDoc } from "firebase/firestore";
 
 
 export default function LoginPage() {
   const auth = useAuth();
+  const firestore = useFirestore();
   const { toast } = useToast();
   
   const [studentEmail, setStudentEmail] = useState('');
@@ -33,9 +35,9 @@ export default function LoginPage() {
     
     setIsLoading(true);
     setError(null);
+    const sanitizedEmail = email.trim().toLowerCase();
 
     try {
-      const sanitizedEmail = email.trim().toLowerCase();
       await signInWithEmailAndPassword(auth, sanitizedEmail, password);
       toast({
         title: "Success",
@@ -44,34 +46,78 @@ export default function LoginPage() {
       // Redirection is handled by AuthHandler
     } catch (e) {
       const err = e as AuthError;
-      let toastMessage = 'Failed to log in. Please try again.';
-      let formError = "An unknown error occurred.";
 
-      switch (err.code) {
-        case 'auth/user-not-found':
-        case 'auth/wrong-password':
-        case 'auth/invalid-credential':
-          toastMessage = 'Invalid credentials.';
-          formError = 'Invalid credentials. Please double-check and try again.';
-          if (email.trim().toLowerCase() === 'tpo@srit.ac.in') {
-             formError = 'Invalid admin credentials. If you have not created the admin account yet, please use the signup page first.';
-          }
-          break;
-        case 'auth/invalid-email':
-          toastMessage = 'Invalid Email';
-          formError = 'Please enter a valid email address.';
-          break;
-        default:
-          formError = 'Failed to log in. Please try again.';
-          break;
+      // Special case: if admin login fails because user not found, create the admin user automatically.
+      if ((err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') && sanitizedEmail === 'tpo@srit.ac.in') {
+        try {
+            const userCredential = await createUserWithEmailAndPassword(auth, sanitizedEmail, password);
+            const user = userCredential.user;
+            if (user && firestore) {
+                // Non-blocking write to Firestore
+                setDoc(doc(firestore, "users", user.uid), {
+                    id: user.uid,
+                    name: 'TPO Admin',
+                    email: sanitizedEmail,
+                    role: 'admin',
+                }).catch(firestoreError => {
+                    console.error("Failed to create admin user profile in Firestore:", firestoreError);
+                    toast({
+                        variant: "destructive",
+                        title: "Profile Creation Failed",
+                        description: "Your account was created but we couldn't save the profile. Please log out and try again.",
+                    });
+                });
+            }
+            toast({
+                title: "Admin Account Created",
+                description: "Logged in successfully. Redirecting...",
+            });
+            // AuthHandler will handle redirection
+        } catch (creationError: any) {
+            let toastMessage = 'Could not create admin account automatically.';
+            let formError = 'An unexpected error occurred during admin account creation.';
+            if (creationError.code === 'auth/weak-password') {
+                toastMessage = 'The provided password is too weak.';
+                formError = 'The password must be at least 6 characters long.';
+            } else if (creationError.code === 'auth/email-already-in-use') {
+                toastMessage = 'Invalid credentials.';
+                formError = 'Invalid credentials. Please double-check and try again.';
+            }
+            setError(formError);
+            toast({
+                variant: "destructive",
+                title: "Login Failed",
+                description: toastMessage,
+            });
+        }
+      } else {
+        // General error handling for students or other admin errors
+        let toastMessage = 'Failed to log in. Please try again.';
+        let formError = "An unknown error occurred.";
+
+        switch (err.code) {
+            case 'auth/user-not-found':
+            case 'auth/wrong-password':
+            case 'auth/invalid-credential':
+            toastMessage = 'Invalid credentials.';
+            formError = 'Invalid credentials. Please double-check and try again.';
+            break;
+            case 'auth/invalid-email':
+            toastMessage = 'Invalid Email';
+            formError = 'Please enter a valid email address.';
+            break;
+            default:
+            formError = 'Failed to log in. Please try again.';
+            break;
+        }
+        
+        setError(formError);
+        toast({
+            variant: "destructive",
+            title: "Login Failed",
+            description: toastMessage,
+        });
       }
-      
-      setError(formError);
-      toast({
-        variant: "destructive",
-        title: "Login Failed",
-        description: toastMessage,
-      });
     } finally {
       setIsLoading(false);
     }
@@ -184,7 +230,7 @@ export default function LoginPage() {
                     Sign In
                     </Button>
                      <p className="mt-4 text-xs text-center text-muted-foreground">
-                        To create the admin account, sign up with the admin email.
+                        First-time admin login will create the account.
                     </p>
                 </CardFooter>
                 </form>
