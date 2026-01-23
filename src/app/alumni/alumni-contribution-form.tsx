@@ -24,9 +24,9 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { Company } from '@/lib/types';
-import { useFirestore, useFirebaseApp } from '@/firebase';
+import { useFirestore, useFirebaseApp, addDocumentNonBlocking } from '@/firebase';
 import { useUserRole } from '@/firebase/auth/use-user-role';
-import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
+import { collection, serverTimestamp } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
@@ -77,9 +77,9 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
     }
     
     setIsSubmitting(true);
-    let resumeUrl = '';
 
     try {
+        let resumeUrl = '';
         if (resumeFile) {
             const storage = getStorage(firebaseApp);
             const storageRef = ref(storage, `alumni-resumes/${user.uid}/${Date.now()}-${resumeFile.name}`);
@@ -88,7 +88,7 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
         }
 
         const contributionsRef = collection(firestore, 'alumniContributions');
-        await addDoc(contributionsRef, {
+        addDocumentNonBlocking(contributionsRef, {
             companyId: company.id,
             companyName: company.name,
             alumniUserId: user.uid,
