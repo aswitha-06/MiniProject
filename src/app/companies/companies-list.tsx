@@ -71,6 +71,9 @@ export default function CompaniesList() {
   const { toast } = useToast();
   const { user, role, isLoading: isUserLoading } = useUserRole();
   
+  // Explicitly check role and email for admin access
+  const isAdmin = role === 'admin' && user?.email === 'tpo@srit.ac.in';
+
   const companiesCollection = useMemoFirebase(() => {
     if (!firestore || !user) return null;
     return collection(firestore, 'companies');
@@ -118,7 +121,7 @@ export default function CompaniesList() {
   
   const companiesToDisplay = useMemo(() => {
     // For admins, always show live data from firestore. They manage the real data.
-    if (role === 'admin') {
+    if (isAdmin) {
         return allCompanies ?? [];
     }
 
@@ -128,7 +131,7 @@ export default function CompaniesList() {
     }
 
     return DUMMY_COMPANIES;
-  }, [allCompanies, role]);
+  }, [allCompanies, isAdmin]);
 
   const years = useMemo(() => {
     return ['all', ...Array.from(new Set(companiesToDisplay.map(c => c.year.toString()))).sort((a,b) => b.localeCompare(a))];
@@ -140,17 +143,17 @@ export default function CompaniesList() {
 
   const filteredCompanies = useMemo(() => {
     // Admins see the unfiltered list in the table, so this is for the student/public view.
-    if (role === 'admin') return [];
+    if (isAdmin) return [];
 
     return companiesToDisplay.filter(company => {
       const yearMatch = yearFilter === 'all' || company.year.toString() === yearFilter;
       const roleMatch = roleFilter === 'all' || company.role === roleFilter;
       return yearMatch && roleMatch;
     });
-  }, [companiesToDisplay, yearFilter, roleFilter, role]);
+  }, [companiesToDisplay, yearFilter, roleFilter, isAdmin]);
 
   // ADMIN VIEW
-  if (role === 'admin') {
+  if (isAdmin) {
     return (
       <div className="space-y-8">
         <div className="flex items-center justify-between">
