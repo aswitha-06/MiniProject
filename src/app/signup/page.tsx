@@ -141,7 +141,7 @@ export default function SignupPage() {
             <CardHeader>
               <CardTitle className="text-2xl font-headline">Sign Up</CardTitle>
               <CardDescription>
-                Create a student account with your college email. To create the admin account, use the email `tpo@srit.ac.in`.
+                Create an account using your official college email.
               </CardDescription>
             </CardHeader>
             <CardContent className="grid gap-4">
@@ -165,7 +165,7 @@ export default function SignupPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="user@srit.ac.in" {...field} disabled={isLoading} />
+                      <Input placeholder="your-id@srit.ac.in" {...field} disabled={isLoading} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

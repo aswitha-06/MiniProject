@@ -10,17 +10,27 @@ import { useAuth } from "@/firebase";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2 } from "lucide-react";
 import { AuthError, signInWithEmailAndPassword } from "firebase/auth";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 
 export default function LoginPage() {
   const auth = useAuth();
   const { toast } = useToast();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  
+  const [studentEmail, setStudentEmail] = useState('');
+  const [studentPassword, setStudentPassword] = useState('');
+  
+  const [adminPassword, setAdminPassword] = useState('');
+
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleLogin = async (email: string, password?: string) => {
+    if (!password) {
+        setError("Password is required.");
+        return;
+    }
+    
     setIsLoading(true);
     setError(null);
 
@@ -41,10 +51,10 @@ export default function LoginPage() {
         case 'auth/user-not-found':
         case 'auth/wrong-password':
         case 'auth/invalid-credential':
-          toastMessage = 'Invalid email or password.';
-          formError = 'Invalid email or password. Please double-check your credentials.';
+          toastMessage = 'Invalid credentials.';
+          formError = 'Invalid credentials. Please double-check and try again.';
           if (email.trim().toLowerCase() === 'tpo@srit.ac.in') {
-            formError = 'Invalid admin credentials. If you have not created the admin account yet, please go to the Sign Up page first.';
+             formError = 'Invalid admin credentials. If you have not created the admin account yet, please use the signup page first.';
           }
           break;
         case 'auth/invalid-email':
@@ -66,58 +76,121 @@ export default function LoginPage() {
       setIsLoading(false);
     }
   };
+  
+  const onStudentSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      handleLogin(studentEmail, studentPassword);
+  }
+
+  const onAdminSubmit = (e: React.FormEvent) => {
+      e.preventDefault();
+      handleLogin('tpo@srit.ac.in', adminPassword);
+  }
 
   return (
     <div className="flex items-center justify-center">
-      <Card className="w-full max-w-sm">
-        <form onSubmit={handleLogin}>
-          <CardHeader>
-            <CardTitle className="text-2xl font-headline">Login</CardTitle>
-            <CardDescription>
-              Enter your credentials to access your account.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="grid gap-4">
-            <div className="grid gap-2">
-              <Label htmlFor="email">Email</Label>
-              <Input 
-                id="email" 
-                type="email" 
-                placeholder="student@example.com" 
-                required 
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
-            <div className="grid gap-2">
-              <Label htmlFor="password">Password</Label>
-              <Input 
-                id="password" 
-                type="password" 
-                required 
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                disabled={isLoading}
-              />
-            </div>
-            {error && <p className="text-sm text-destructive">{error}</p>}
-          </CardContent>
-          <CardFooter className="flex flex-col">
-            <Button className="w-full" type="submit" disabled={isLoading}>
-              {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              Sign In
-            </Button>
-             <p className="mt-4 text-xs text-center text-gray-700">
-              {" "}
-              Don't have an account?{" "}
-              <Link href="/signup" className="text-primary hover:underline">
-                Sign up
-              </Link>
-            </p>
-          </CardFooter>
-        </form>
-      </Card>
+      <Tabs defaultValue="student" className="w-full max-w-sm" onValueChange={() => setError(null)}>
+        <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="student">Student</TabsTrigger>
+            <TabsTrigger value="admin">Admin</TabsTrigger>
+        </TabsList>
+        <TabsContent value="student">
+             <Card>
+                <form onSubmit={onStudentSubmit}>
+                <CardHeader>
+                    <CardTitle className="text-2xl font-headline">Student Login</CardTitle>
+                    <CardDescription>
+                    Enter your credentials to access your account.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                    <div className="grid gap-2">
+                    <Label htmlFor="email">Email</Label>
+                    <Input 
+                        id="email" 
+                        type="email" 
+                        placeholder="student@srit.ac.in" 
+                        required 
+                        value={studentEmail}
+                        onChange={(e) => setStudentEmail(e.target.value)}
+                        disabled={isLoading}
+                    />
+                    </div>
+                    <div className="grid gap-2">
+                    <Label htmlFor="password">Password</Label>
+                    <Input 
+                        id="password" 
+                        type="password" 
+                        required 
+                        value={studentPassword}
+                        onChange={(e) => setStudentPassword(e.target.value)}
+                        disabled={isLoading}
+                    />
+                    </div>
+                    {error && <p className="text-sm text-destructive">{error}</p>}
+                </CardContent>
+                <CardFooter className="flex flex-col">
+                    <Button className="w-full" type="submit" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Sign In
+                    </Button>
+                    <p className="mt-4 text-xs text-center text-gray-700">
+                    {" "}
+                    Don't have an account?{" "}
+                    <Link href="/signup" className="text-primary hover:underline">
+                        Sign up
+                    </Link>
+                    </p>
+                </CardFooter>
+                </form>
+            </Card>
+        </TabsContent>
+        <TabsContent value="admin">
+             <Card>
+                <form onSubmit={onAdminSubmit}>
+                <CardHeader>
+                    <CardTitle className="text-2xl font-headline">Admin Login</CardTitle>
+                    <CardDescription>
+                     Enter the admin password to access the dashboard.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent className="grid gap-4">
+                    <div className="grid gap-2">
+                    <Label htmlFor="admin-email">Email</Label>
+                    <Input 
+                        id="admin-email" 
+                        type="email" 
+                        value="tpo@srit.ac.in"
+                        readOnly
+                    />
+                    </div>
+                    <div className="grid gap-2">
+                    <Label htmlFor="admin-password">Password</Label>
+                    <Input 
+                        id="admin-password" 
+                        type="password" 
+                        required 
+                        placeholder="Enter password"
+                        value={adminPassword}
+                        onChange={(e) => setAdminPassword(e.target.value)}
+                        disabled={isLoading}
+                    />
+                    </div>
+                    {error && <p className="text-sm text-destructive">{error}</p>}
+                </CardContent>
+                <CardFooter className="flex flex-col">
+                    <Button className="w-full" type="submit" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    Sign In
+                    </Button>
+                     <p className="mt-4 text-xs text-center text-muted-foreground">
+                        To create the admin account, sign up with the admin email.
+                    </p>
+                </CardFooter>
+                </form>
+            </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }
