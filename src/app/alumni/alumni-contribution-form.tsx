@@ -24,7 +24,8 @@ import {
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { Company } from '@/lib/types';
-import { useFirestore, useFirebaseApp, useUser } from '@/firebase';
+import { useFirestore, useFirebaseApp } from '@/firebase';
+import { useUserRole } from '@/firebase/auth/use-user-role';
 import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useToast } from '@/hooks/use-toast';
@@ -48,7 +49,7 @@ interface AlumniContributionFormProps {
 export default function AlumniContributionForm({ isOpen, setIsOpen, company }: AlumniContributionFormProps) {
   const firestore = useFirestore();
   const firebaseApp = useFirebaseApp();
-  const { user, userProfile } = useUser();
+  const { user, userProfile } = useUserRole();
   const { toast } = useToast();
   
   const [resumeFile, setResumeFile] = useState<File | null>(null);
