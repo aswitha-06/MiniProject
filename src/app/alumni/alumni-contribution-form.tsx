@@ -26,7 +26,7 @@ import { Textarea } from '@/components/ui/textarea';
 import type { Company } from '@/lib/types';
 import { useFirestore, useFirebaseApp } from '@/firebase';
 import { useUserRole } from '@/firebase/auth/use-user-role';
-import { collection, serverTimestamp, addDoc } from 'firebase/firestore';
+import { collection, serverTimestamp, doc, setDoc } from 'firebase/firestore';
 import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
@@ -88,7 +88,9 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
         }
 
         const contributionsRef = collection(firestore, 'alumniContributions');
-        await addDoc(contributionsRef, {
+        const newDocRef = doc(contributionsRef);
+        await setDoc(newDocRef, {
+            id: newDocRef.id,
             companyId: company.id,
             companyName: company.name,
             alumniUserId: user.uid,
