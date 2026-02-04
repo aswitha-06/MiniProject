@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "hero-1",
-      "description": "Students studying on laptops outdoors",
-      "imageUrl": "https://images.unsplash.com/photo-1604177091072-b7b677a077f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHVkZW50cyUyMGxhcHRvcHN8ZW58MHx8fHwxNzcwMjQ1MzI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "students laptops"
+      "description": "Graduating students in caps and gowns toss their caps in the air.",
+      "imageUrl": "https://images.unsplash.com/photo-1568602471322-7826d3a36c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwZ3JhZHVhdGlvbnxlbnwwfHx8fDE3MTk0MjU0MzN8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "student graduation"
     },
     {
       "id": "hero-2",
-      "description": "Modern college campus building",
-      "imageUrl": "https://images.unsplash.com/photo-1571113390215-0cdbbd0d0134?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8MTc3MDE0NzIwNHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "college campus"
+      "description": "A large university lecture hall filled with students listening attentively.",
+      "imageUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHVkZW50cyUyMGNsYXNzcm9vbXxlbnwwfHx8fDE3MTk0MjU0ODd8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "students classroom"
     },
     {
       "id": "hero-3",
-      "description": "A professional job interview setting",
-      "imageUrl": "https://images.unsplash.com/photo-1686771416317-b964cc4e0002?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxqb2IlMjBpbnRlcnZpZXd8ZW58MHx8fHwxNzcwMjQ1MzI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "job interview"
+      "description": "The striking architectural facade of a modern corporate office building.",
+      "imageUrl": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb3Jwb3JhdGUlMjBidWlsZGluZ3xlbnwwfHx8fDE3MTk0MjU1MzB8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "corporate building"
     },
     {
       "id": "hero-4",
-      "description": "Students collaborating in a group",
-      "imageUrl": "https://images.unsplash.com/photo-1742416578562-a25d2e0184dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R1ZGVudHMlMjBjb2xsYWJvcmF0aW5nfGVufDB8fHx8MTc3MDE5NzE1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "students collaborating"
+      "description": "A firm business handshake between two professionals, sealing a deal.",
+      "imageUrl": "https://images.unsplash.com/photo-1542382257-80dedb0e7424?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYW5kc2hha2UlMjBwbGFjZW1lbnR8ZW58MHx8fHwxNzE5NDI1NTY2fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "handshake placement"
     }
   ]
 }
