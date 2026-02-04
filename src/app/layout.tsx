@@ -28,7 +28,7 @@ export default function RootLayout({
           <AuthHandler />
           <div className="flex min-h-screen flex-col">
             <Header />
-            <main className="flex-grow container mx-auto px-4 py-8">
+            <main className="flex-grow">
               {children}
             </main>
             <Footer />

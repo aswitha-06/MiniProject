@@ -13,13 +13,15 @@ export default function AdminRedirectPage() {
     }, [router]);
 
     return (
-        <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
-            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-            <div>
-                <h1 className="text-xl font-semibold">Redirecting...</h1>
-                <p className="text-muted-foreground">
-                    The admin dashboard has been moved. You are being redirected to the Companies page.
-                </p>
+        <div className="container mx-auto px-4 py-8 h-full">
+            <div className="flex flex-col items-center justify-center h-full gap-4 text-center">
+                <Loader2 className="h-8 w-8 animate-spin text-primary" />
+                <div>
+                    <h1 className="text-xl font-semibold">Redirecting...</h1>
+                    <p className="text-muted-foreground">
+                        The admin dashboard has been moved. You are being redirected to the Companies page.
+                    </p>
+                </div>
             </div>
         </div>
     );

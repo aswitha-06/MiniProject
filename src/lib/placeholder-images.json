@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "hero-1",
+      "description": "Students studying on laptops outdoors",
+      "imageUrl": "https://images.unsplash.com/photo-1604177091072-b7b677a077f6?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHVkZW50cyUyMGxhcHRvcHN8ZW58MHx8fHwxNzcwMjQ1MzI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students laptops"
+    },
+    {
+      "id": "hero-2",
+      "description": "Modern college campus building",
+      "imageUrl": "https://images.unsplash.com/photo-1571113390215-0cdbbd0d0134?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8MTc3MDE0NzIwNHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "college campus"
+    },
+    {
+      "id": "hero-3",
+      "description": "A professional job interview setting",
+      "imageUrl": "https://images.unsplash.com/photo-1686771416317-b964cc4e0002?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxqb2IlMjBpbnRlcnZpZXd8ZW58MHx8fHwxNzcwMjQ1MzI5fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "job interview"
+    },
+    {
+      "id": "hero-4",
+      "description": "Students collaborating in a group",
+      "imageUrl": "https://images.unsplash.com/photo-1742416578562-a25d2e0184dc?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8c3R1ZGVudHMlMjBjb2xsYWJvcmF0aW5nfGVufDB8fHx8MTc3MDE5NzE1N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "students collaborating"
+    }
+  ]
 }

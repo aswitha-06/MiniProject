@@ -142,160 +142,162 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex items-center justify-center">
-      <Tabs defaultValue="student" className="w-full max-w-sm" onValueChange={() => setError(null)}>
-        <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="student">Student</TabsTrigger>
-            <TabsTrigger value="alumni">Alumni</TabsTrigger>
-            <TabsTrigger value="admin">Admin</TabsTrigger>
-        </TabsList>
-        <TabsContent value="student">
-             <Card>
-                <form onSubmit={onStudentSubmit}>
-                <CardHeader>
-                    <CardTitle className="text-2xl font-headline">Student Login</CardTitle>
-                    <CardDescription>
-                    Enter your credentials to access your account.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="grid gap-4">
-                    <div className="grid gap-2">
-                    <Label htmlFor="email">Email</Label>
-                    <Input 
-                        id="email" 
-                        type="email" 
-                        placeholder="student@srit.ac.in" 
-                        required 
-                        value={studentEmail}
-                        onChange={(e) => setStudentEmail(e.target.value)}
-                        disabled={isLoading}
-                    />
-                    </div>
-                    <div className="grid gap-2">
-                    <Label htmlFor="password">Password</Label>
-                    <Input 
-                        id="password" 
-                        type="password" 
-                        required 
-                        value={studentPassword}
-                        onChange={(e) => setStudentPassword(e.target.value)}
-                        disabled={isLoading}
-                    />
-                    </div>
-                    {error && <p className="text-sm text-destructive">{error}</p>}
-                </CardContent>
-                <CardFooter className="flex flex-col gap-4">
-                    <Button className="w-full" type="submit" disabled={isLoading}>
-                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Sign In
-                    </Button>
-                    <div className="text-xs text-center text-gray-700 space-x-2">
-                        <span>Don't have an account?</span>
-                        <Link href="/signup" className="text-primary hover:underline">
-                            Sign up
-                        </Link>
-                    </div>
-                </CardFooter>
-                </form>
-            </Card>
-        </TabsContent>
-        <TabsContent value="alumni">
-             <Card>
-                <form onSubmit={onAlumniSubmit}>
-                <CardHeader>
-                    <CardTitle className="text-2xl font-headline">Alumni Login</CardTitle>
-                    <CardDescription>
-                        Enter your credentials to access the alumni portal.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="grid gap-4">
-                    <div className="grid gap-2">
-                    <Label htmlFor="alumni-email">Email</Label>
-                    <Input 
-                        id="alumni-email" 
-                        type="email" 
-                        placeholder="you@example.com"
-                        required 
-                        value={alumniEmail}
-                        onChange={(e) => setAlumniEmail(e.target.value)}
-                        disabled={isLoading}
-                    />
-                    </div>
-                    <div className="grid gap-2">
-                    <Label htmlFor="alumni-password">Password</Label>
-                    <Input 
-                        id="alumni-password" 
-                        type="password" 
-                        required 
-                        value={alumniPassword}
-                        onChange={(e) => setAlumniPassword(e.target.value)}
-                        disabled={isLoading}
-                    />
-                    </div>
-                    {error && <p className="text-sm text-destructive">{error}</p>}
-                </CardContent>
-                <CardFooter className="flex flex-col gap-4">
-                    <Button className="w-full" type="submit" disabled={isLoading}>
-                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Sign In
-                    </Button>
-                    <div className="text-xs text-center text-gray-700 space-x-2">
-                        <span>Don't have an alumni account?</span>
-                        <Link href="/signup" className="text-primary hover:underline">
-                            Sign up
-                        </Link>
-                    </div>
-                </CardFooter>
-                </form>
-            </Card>
-        </TabsContent>
-        <TabsContent value="admin">
-             <Card>
-                <form onSubmit={onAdminSubmit}>
-                <CardHeader>
-                    <CardTitle className="text-2xl font-headline">Admin Login</CardTitle>
+    <div className="container mx-auto px-4 py-8">
+      <div className="flex items-center justify-center">
+        <Tabs defaultValue="student" className="w-full max-w-sm" onValueChange={() => setError(null)}>
+          <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="student">Student</TabsTrigger>
+              <TabsTrigger value="alumni">Alumni</TabsTrigger>
+              <TabsTrigger value="admin">Admin</TabsTrigger>
+          </TabsList>
+          <TabsContent value="student">
+              <Card>
+                  <form onSubmit={onStudentSubmit}>
+                  <CardHeader>
+                      <CardTitle className="text-2xl font-headline">Student Login</CardTitle>
+                      <CardDescription>
+                      Enter your credentials to access your account.
+                      </CardDescription>
+                  </CardHeader>
+                  <CardContent className="grid gap-4">
+                      <div className="grid gap-2">
+                      <Label htmlFor="email">Email</Label>
+                      <Input 
+                          id="email" 
+                          type="email" 
+                          placeholder="student@srit.ac.in" 
+                          required 
+                          value={studentEmail}
+                          onChange={(e) => setStudentEmail(e.target.value)}
+                          disabled={isLoading}
+                      />
+                      </div>
+                      <div className="grid gap-2">
+                      <Label htmlFor="password">Password</Label>
+                      <Input 
+                          id="password" 
+                          type="password" 
+                          required 
+                          value={studentPassword}
+                          onChange={(e) => setStudentPassword(e.target.value)}
+                          disabled={isLoading}
+                      />
+                      </div>
+                      {error && <p className="text-sm text-destructive">{error}</p>}
+                  </CardContent>
+                  <CardFooter className="flex flex-col gap-4">
+                      <Button className="w-full" type="submit" disabled={isLoading}>
+                      {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      Sign In
+                      </Button>
+                      <div className="text-xs text-center text-gray-700 space-x-2">
+                          <span>Don't have an account?</span>
+                          <Link href="/signup" className="text-primary hover:underline">
+                              Sign up
+                          </Link>
+                      </div>
+                  </CardFooter>
+                  </form>
+              </Card>
+          </TabsContent>
+          <TabsContent value="alumni">
+              <Card>
+                  <form onSubmit={onAlumniSubmit}>
+                  <CardHeader>
+                      <CardTitle className="text-2xl font-headline">Alumni Login</CardTitle>
+                      <CardDescription>
+                          Enter your credentials to access the alumni portal.
+                      </CardDescription>
+                  </CardHeader>
+                  <CardContent className="grid gap-4">
+                      <div className="grid gap-2">
+                      <Label htmlFor="alumni-email">Email</Label>
+                      <Input 
+                          id="alumni-email" 
+                          type="email" 
+                          placeholder="you@example.com"
+                          required 
+                          value={alumniEmail}
+                          onChange={(e) => setAlumniEmail(e.target.value)}
+                          disabled={isLoading}
+                      />
+                      </div>
+                      <div className="grid gap-2">
+                      <Label htmlFor="alumni-password">Password</Label>
+                      <Input 
+                          id="alumni-password" 
+                          type="password" 
+                          required 
+                          value={alumniPassword}
+                          onChange={(e) => setAlumniPassword(e.target.value)}
+                          disabled={isLoading}
+                      />
+                      </div>
+                      {error && <p className="text-sm text-destructive">{error}</p>}
+                  </CardContent>
+                  <CardFooter className="flex flex-col gap-4">
+                      <Button className="w-full" type="submit" disabled={isLoading}>
+                      {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      Sign In
+                      </Button>
+                      <div className="text-xs text-center text-gray-700 space-x-2">
+                          <span>Don't have an alumni account?</span>
+                          <Link href="/signup" className="text-primary hover:underline">
+                              Sign up
+                          </Link>
+                      </div>
+                  </CardFooter>
+                  </form>
+              </Card>
+          </TabsContent>
+          <TabsContent value="admin">
+              <Card>
+                  <form onSubmit={onAdminSubmit}>
+                  <CardHeader>
+                      <CardTitle className="text-2xl font-headline">Admin Login</CardTitle>
 
-                    <CardDescription>
-                     Enter the admin password to access the dashboard.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent className="grid gap-4">
-                    <div className="grid gap-2">
-                    <Label htmlFor="admin-email">Email</Label>
-                    <Input 
-                        id="admin-email" 
-                        type="email" 
-                        value="tpo@srit.ac.in"
-                        readOnly
-                    />
-                    </div>
-                    <div className="grid gap-2">
-                    <Label htmlFor="admin-password">Password</Label>
-                    <Input 
-                        id="admin-password" 
-                        type="password" 
-                        required 
-                        placeholder="Enter password"
-                        value={adminPassword}
-                        onChange={(e) => setAdminPassword(e.target.value)}
-                        disabled={isLoading}
-                    />
-                    </div>
-                    {error && <p className="text-sm text-destructive">{error}</p>}
-                </CardContent>
-                <CardFooter className="flex flex-col">
-                    <Button className="w-full" type="submit" disabled={isLoading}>
-                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Sign In
-                    </Button>
-                     <p className="mt-4 text-xs text-center text-muted-foreground">
-                        First-time admin login will create the account.
-                    </p>
-                </CardFooter>
-                </form>
-            </Card>
-        </TabsContent>
-      </Tabs>
+                      <CardDescription>
+                      Enter the admin password to access the dashboard.
+                      </CardDescription>
+                  </CardHeader>
+                  <CardContent className="grid gap-4">
+                      <div className="grid gap-2">
+                      <Label htmlFor="admin-email">Email</Label>
+                      <Input 
+                          id="admin-email" 
+                          type="email" 
+                          value="tpo@srit.ac.in"
+                          readOnly
+                      />
+                      </div>
+                      <div className="grid gap-2">
+                      <Label htmlFor="admin-password">Password</Label>
+                      <Input 
+                          id="admin-password" 
+                          type="password" 
+                          required 
+                          placeholder="Enter password"
+                          value={adminPassword}
+                          onChange={(e) => setAdminPassword(e.target.value)}
+                          disabled={isLoading}
+                      />
+                      </div>
+                      {error && <p className="text-sm text-destructive">{error}</p>}
+                  </CardContent>
+                  <CardFooter className="flex flex-col">
+                      <Button className="w-full" type="submit" disabled={isLoading}>
+                      {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      Sign In
+                      </Button>
+                      <p className="mt-4 text-xs text-center text-muted-foreground">
+                          First-time admin login will create the account.
+                      </p>
+                  </CardFooter>
+                  </form>
+              </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
     </div>
   );
 }

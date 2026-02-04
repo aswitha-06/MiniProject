@@ -153,158 +153,160 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="flex items-center justify-center">
-       <Tabs defaultValue="student" className="w-full max-w-md" onValueChange={(v) => setSelectedRole(v as 'student' | 'alumni')}>
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="student">Student</TabsTrigger>
-          <TabsTrigger value="alumni">Alumni</TabsTrigger>
-        </TabsList>
-        <Card>
-            <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)}>
-                <CardHeader>
-                <CardTitle className="text-2xl font-headline">
-                    {selectedRole === 'student' ? 'Student Signup' : 'Alumni Signup'}
-                </CardTitle>
-                <CardDescription>
-                    {selectedRole === 'student' 
-                    ? 'Create a student account using your official college email.'
-                    : 'Create an alumni account to share your experience.'
-                    }
-                    <br/>
-                    To create the admin account, use `tpo@srit.ac.in` email.
-                </CardDescription>
-                </CardHeader>
-                <CardContent className="grid gap-4">
-                <FormField
-                    control={form.control}
-                    name="role"
-                    render={({ field }) => (
-                        <Input type="hidden" {...field} />
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Full Name</FormLabel>
-                        <FormControl>
-                        <Input placeholder="John Doe" {...field} disabled={isLoading} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Email</FormLabel>
-                        <FormControl>
-                        <Input placeholder={selectedRole === 'student' ? "your-id@srit.ac.in" : "you@example.com"} {...field} disabled={isLoading} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
-                <FormField
-                    control={form.control}
-                    name="password"
-                    render={({ field }) => (
-                    <FormItem>
-                        <FormLabel>Password</FormLabel>
-                        <FormControl>
-                        <Input type="password" {...field} disabled={isLoading} />
-                        </FormControl>
-                        <FormMessage />
-                    </FormItem>
-                    )}
-                />
+    <div className="container mx-auto px-4 py-8">
+      <div className="flex items-center justify-center">
+        <Tabs defaultValue="student" className="w-full max-w-md" onValueChange={(v) => setSelectedRole(v as 'student' | 'alumni')}>
+          <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="student">Student</TabsTrigger>
+            <TabsTrigger value="alumni">Alumni</TabsTrigger>
+          </TabsList>
+          <Card>
+              <Form {...form}>
+              <form onSubmit={form.handleSubmit(onSubmit)}>
+                  <CardHeader>
+                  <CardTitle className="text-2xl font-headline">
+                      {selectedRole === 'student' ? 'Student Signup' : 'Alumni Signup'}
+                  </CardTitle>
+                  <CardDescription>
+                      {selectedRole === 'student' 
+                      ? 'Create a student account using your official college email.'
+                      : 'Create an alumni account to share your experience.'
+                      }
+                      <br/>
+                      To create the admin account, use `tpo@srit.ac.in` email.
+                  </CardDescription>
+                  </CardHeader>
+                  <CardContent className="grid gap-4">
+                  <FormField
+                      control={form.control}
+                      name="role"
+                      render={({ field }) => (
+                          <Input type="hidden" {...field} />
+                      )}
+                  />
+                  <FormField
+                      control={form.control}
+                      name="name"
+                      render={({ field }) => (
+                      <FormItem>
+                          <FormLabel>Full Name</FormLabel>
+                          <FormControl>
+                          <Input placeholder="John Doe" {...field} disabled={isLoading} />
+                          </FormControl>
+                          <FormMessage />
+                      </FormItem>
+                      )}
+                  />
+                  <FormField
+                      control={form.control}
+                      name="email"
+                      render={({ field }) => (
+                      <FormItem>
+                          <FormLabel>Email</FormLabel>
+                          <FormControl>
+                          <Input placeholder={selectedRole === 'student' ? "your-id@srit.ac.in" : "you@example.com"} {...field} disabled={isLoading} />
+                          </FormControl>
+                          <FormMessage />
+                      </FormItem>
+                      )}
+                  />
+                  <FormField
+                      control={form.control}
+                      name="password"
+                      render={({ field }) => (
+                      <FormItem>
+                          <FormLabel>Password</FormLabel>
+                          <FormControl>
+                          <Input type="password" {...field} disabled={isLoading} />
+                          </FormControl>
+                          <FormMessage />
+                      </FormItem>
+                      )}
+                  />
 
-                {selectedRole === 'student' && (
-                    <>
-                    <div className="grid md:grid-cols-2 gap-4">
-                        <FormField
-                        control={form.control}
-                        name="rollNumber"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Roll Number</FormLabel>
-                            <FormControl>
-                                <Input placeholder="12345" {...field} disabled={isLoading} />
-                            </FormControl>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                        <FormField
-                        control={form.control}
-                        name="year"
-                        render={({ field }) => (
-                            <FormItem>
-                            <FormLabel>Year</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
-                                <FormControl>
-                                <SelectTrigger>
-                                    <SelectValue placeholder="Select a year" />
-                                </SelectTrigger>
-                                </FormControl>
-                                <SelectContent>
-                                {years.map(year => (
-                                    <SelectItem key={year} value={year}>{year}</SelectItem>
-                                ))}
-                                </SelectContent>
-                            </Select>
-                            <FormMessage />
-                            </FormItem>
-                        )}
-                        />
-                    </div>
-                    <FormField
-                        control={form.control}
-                        name="branch"
-                        render={({ field }) => (
-                        <FormItem>
-                            <FormLabel>Branch</FormLabel>
-                            <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
-                            <FormControl>
-                                <SelectTrigger>
-                                <SelectValue placeholder="Select a branch" />
-                                </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                                {branches.map(branch => (
-                                <SelectItem key={branch} value={branch}>{branch}</SelectItem>
-                                ))}
-                            </SelectContent>
-                            </Select>
-                            <FormMessage />
-                        </FormItem>
-                        )}
-                    />
-                    </>
-                )}
-                
-                {error && <p className="text-sm text-destructive">{error}</p>}
-                </CardContent>
-                <CardFooter className="flex flex-col gap-4">
-                <Button className="w-full" type="submit" disabled={isLoading}>
-                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                    Create Account
-                </Button>
-                <div className="text-xs text-center text-gray-700 space-x-2">
-                    <span>Already have an account?</span>
-                    <Link href="/login" className=" text-primary hover:underline">
-                    Log in
-                    </Link>
-                </div>
-                </CardFooter>
-            </form>
-            </Form>
-        </Card>
-      </Tabs>
+                  {selectedRole === 'student' && (
+                      <>
+                      <div className="grid md:grid-cols-2 gap-4">
+                          <FormField
+                          control={form.control}
+                          name="rollNumber"
+                          render={({ field }) => (
+                              <FormItem>
+                              <FormLabel>Roll Number</FormLabel>
+                              <FormControl>
+                                  <Input placeholder="12345" {...field} disabled={isLoading} />
+                              </FormControl>
+                              <FormMessage />
+                              </FormItem>
+                          )}
+                          />
+                          <FormField
+                          control={form.control}
+                          name="year"
+                          render={({ field }) => (
+                              <FormItem>
+                              <FormLabel>Year</FormLabel>
+                              <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
+                                  <FormControl>
+                                  <SelectTrigger>
+                                      <SelectValue placeholder="Select a year" />
+                                  </SelectTrigger>
+                                  </FormControl>
+                                  <SelectContent>
+                                  {years.map(year => (
+                                      <SelectItem key={year} value={year}>{year}</SelectItem>
+                                  ))}
+                                  </SelectContent>
+                              </Select>
+                              <FormMessage />
+                              </FormItem>
+                          )}
+                          />
+                      </div>
+                      <FormField
+                          control={form.control}
+                          name="branch"
+                          render={({ field }) => (
+                          <FormItem>
+                              <FormLabel>Branch</FormLabel>
+                              <Select onValueChange={field.onChange} defaultValue={field.value} disabled={isLoading}>
+                              <FormControl>
+                                  <SelectTrigger>
+                                  <SelectValue placeholder="Select a branch" />
+                                  </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                  {branches.map(branch => (
+                                  <SelectItem key={branch} value={branch}>{branch}</SelectItem>
+                                  ))}
+                              </SelectContent>
+                              </Select>
+                              <FormMessage />
+                          </FormItem>
+                          )}
+                      />
+                      </>
+                  )}
+                  
+                  {error && <p className="text-sm text-destructive">{error}</p>}
+                  </CardContent>
+                  <CardFooter className="flex flex-col gap-4">
+                  <Button className="w-full" type="submit" disabled={isLoading}>
+                      {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                      Create Account
+                  </Button>
+                  <div className="text-xs text-center text-gray-700 space-x-2">
+                      <span>Already have an account?</span>
+                      <Link href="/login" className=" text-primary hover:underline">
+                      Log in
+                      </Link>
+                  </div>
+                  </CardFooter>
+              </form>
+              </Form>
+          </Card>
+        </Tabs>
+      </div>
     </div>
   );
 }
