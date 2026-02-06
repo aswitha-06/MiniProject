@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "hero-1",
-      "description": "Graduating students in caps and gowns toss their caps in the air.",
-      "imageUrl": "https://images.unsplash.com/photo-1568602471322-7826d3a36c53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50JTIwZ3JhZHVhdGlvbnxlbnwwfHx8fDE3MTk0MjU0MzN8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "student graduation"
+      "description": "The main building of SRIT College Anantapur on a bright sunny day.",
+      "imageUrl": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8fDE3MjEwNzMyODV8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "college campus"
     },
     {
       "id": "hero-2",
-      "description": "A large university lecture hall filled with students listening attentively.",
-      "imageUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxzdHVkZW50cyUyMGNsYXNzcm9vbXxlbnwwfHx8fDE3MTk0MjU0ODd8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "students classroom"
+      "description": "Students studying in the library at SRIT College.",
+      "imageUrl": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwbGlicmFyeXxlbnwwfHx8fDE3MjEwNzMzMTR8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "college library"
     },
     {
       "id": "hero-3",
-      "description": "The striking architectural facade of a modern corporate office building.",
-      "imageUrl": "https://images.unsplash.com/photo-1487958449943-2429e8be8625?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxjb3Jwb3JhdGUlMjBidWlsZGluZ3xlbnwwfHx8fDE3MTk0MjU1MzB8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "corporate building"
+      "description": "Students walking across the SRIT College Anantapur campus between classes.",
+      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMG9uJTIwY2FtcHVzfGVufDB8fHx8fDE3MjEwNzMzNDJ8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "students campus"
     },
     {
       "id": "hero-4",
-      "description": "A firm business handshake between two professionals, sealing a deal.",
-      "imageUrl": "https://images.unsplash.com/photo-1542382257-80dedb0e7424?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxoYW5kc2hha2UlMjBwbGFjZW1lbnR8ZW58MHx8fHwxNzE5NDI1NTY2fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "handshake placement"
+      "description": "A collaborative classroom environment at SRIT College.",
+      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpbmd8ZW58MHx8fHwxNzIxMDczMzY3fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "students collaborating"
     }
   ]
 }
