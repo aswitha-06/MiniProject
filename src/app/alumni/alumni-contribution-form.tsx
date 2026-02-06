@@ -90,12 +90,12 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
 
         form.reset();
         setIsOpen(false);
-    } catch (error) {
+    } catch (error: any) {
         console.error('Error submitting contribution:', error);
         toast({
             variant: 'destructive',
             title: 'Submission Failed',
-            description: 'Something went wrong. Please try again.',
+            description: error.message || 'Something went wrong. Please try again.',
         });
     } finally {
         setIsSubmitting(false);
