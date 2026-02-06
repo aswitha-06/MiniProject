@@ -2,17 +2,18 @@
 
 import { useMemo } from 'react';
 import type { Company } from '@/lib/types';
-import { useCollection, useFirestore, useMemoFirebase, useUser } from '@/firebase';
+import { useCollection, useFirestore, useMemoFirebase } from '@/firebase';
+import { useUserRole } from '@/firebase/auth/use-user-role';
 import { collection } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Card } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import AlumniCompanyCard from './alumni-company-card';
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 
 export default function AlumniCompaniesList() {
   const firestore = useFirestore();
-  const { user, isUserLoading } = useUser();
+  const { user, isUserLoading, role } = useUserRole();
 
   const companiesCollection = useMemoFirebase(() => {
     if (!firestore || !user) return null;
@@ -53,6 +54,20 @@ export default function AlumniCompaniesList() {
           <Button asChild className="mt-4">
               <Link href="/login">Go to Login</Link>
           </Button>
+      </Card>
+    )
+  }
+
+  if (role && role !== 'alumni') {
+    return (
+      <Card className="text-center py-16">
+        <CardHeader>
+            <CardTitle>Permission Denied</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <p className="text-lg text-foreground/70">Only users with the 'alumni' role can access this portal.</p>
+            <p className="mt-2 text-muted-foreground">If you are an alumnus, please ensure you have signed up with an alumni account.</p>
+        </CardContent>
       </Card>
     )
   }
