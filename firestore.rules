@@ -121,7 +121,7 @@ service cloud.firestore {
     /**
      * @description
      * Manages contributions from alumni about companies. Any authenticated user
-     * can read these contributions. Only authenticated users can create a new
+     * can read these contributions. Only authenticated users with the 'alumni' role can create a new
      * contribution, and they must be the owner of that contribution. 
      * Updates and deletes are not allowed to preserve the historical record.
      * @path /alumniContributions/{contributionId}
@@ -129,7 +129,7 @@ service cloud.firestore {
     match /alumniContributions/{contributionId} {
         allow read: if isSignedIn();
         allow list: if isSignedIn();
-        allow create: if isSignedIn() && request.resource.data.alumniUserId == request.auth.uid;
+        allow create: if isAlumni() && request.resource.data.alumniUserId == request.auth.uid;
         allow update, delete: if false;
     }
   }
