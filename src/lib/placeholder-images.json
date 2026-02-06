@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "hero-1",
-      "description": "The main building of SRIT College Anantapur on a bright sunny day.",
-      "imageUrl": "https://images.unsplash.com/photo-1580582932707-520aed937b7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwY2FtcHVzfGVufDB8fHx8fDE3MjEwNzMyODV8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "college campus"
+      "description": "Students in graduation gowns tossing their caps in the air.",
+      "imageUrl": "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxzdHVkZW50JTIwZ3JhZHVhdGlvbnxlbnwwfHx8fHwxNzIxMDczNjYwfDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "student graduation"
     },
     {
       "id": "hero-2",
-      "description": "Students studying in the library at SRIT College.",
-      "imageUrl": "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb2xsZWdlJTIwbGlicmFyeXxlbnwwfHx8fDE3MjEwNzMzMTR8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "college library"
+      "description": "A modern classroom with students engaged in a lecture.",
+      "imageUrl": "https://images.unsplash.com/photo-1542744095-fcf48d80b2fd?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxzdHVkZW50cyUyMGNsYXNzcm9vbXxlbnwwfHx8fHwxNzIxMDczNTU1fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "students classroom"
     },
     {
       "id": "hero-3",
-      "description": "Students walking across the SRIT College Anantapur campus between classes.",
-      "imageUrl": "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMG9uJTIwY2FtcHVzfGVufDB8fHx8fDE3MjEwNzMzNDJ8MA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "students campus"
+      "description": "A diverse group of students collaborating around a table with laptops.",
+      "imageUrl": "https://images.unsplash.com/photo-1519389950473-47ba0277781c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHx0ZWNoJTIwY29sbGFib3JhdGlvbnxlbnwwfHx8fHwxNzIxMDczNjI5fDA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "tech collaboration"
     },
     {
       "id": "hero-4",
-      "description": "A collaborative classroom environment at SRIT College.",
-      "imageUrl": "https://images.unsplash.com/photo-1543269865-cbf427effbad?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkZW50cyUyMGNvbGxhYm9yYXRpbmd8ZW58MHx8fHwxNzIxMDczMzY3fDA&ixlib=rb-4.0.3&q=80&w=1080",
-      "imageHint": "students collaborating"
+      "description": "A group of students studying together in a library setting.",
+      "imageUrl": "https://images.unsplash.com/photo-1507034589631-9433cc6bc453?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHVkeSUyMGdyb3VwfGVufDB8fHx8fDE3MjEwNzM3MDF8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "study group"
     }
   ]
 }
