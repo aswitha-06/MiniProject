@@ -59,14 +59,6 @@ function AlumniInsights({ companyId }: { companyId: string }) {
                   Shared {formatDistanceToNow(item.createdAt.toDate(), { addSuffix: true })}
                 </p>
               </div>
-              {item.resumeUrl && (
-                <Button variant="ghost" size="sm" asChild>
-                  <Link href={item.resumeUrl} target="_blank" rel="noopener noreferrer">
-                    <FileText className="mr-2" />
-                    View Resume
-                  </Link>
-                </Button>
-              )}
             </div>
           </CardHeader>
           <CardContent>

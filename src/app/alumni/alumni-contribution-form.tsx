@@ -21,13 +21,11 @@ import {
   FormLabel,
   FormMessage,
 } from '@/components/ui/form';
-import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import type { Company } from '@/lib/types';
-import { useFirestore, useFirebaseApp } from '@/firebase';
+import { useFirestore } from '@/firebase';
 import { useUserRole } from '@/firebase/auth/use-user-role';
 import { collection, serverTimestamp, doc, setDoc } from 'firebase/firestore';
-import { getStorage, ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
@@ -48,23 +46,15 @@ interface AlumniContributionFormProps {
 
 export default function AlumniContributionForm({ isOpen, setIsOpen, company }: AlumniContributionFormProps) {
   const firestore = useFirestore();
-  const firebaseApp = useFirebaseApp();
   const { user, userProfile } = useUserRole();
   const { toast } = useToast();
   
-  const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const form = useForm<ContributionFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: { description: '', suggestion: '', referenceLinks: '' },
   });
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files[0]) {
-      setResumeFile(e.target.files[0]);
-    }
-  };
 
   const onSubmit = async (data: ContributionFormValues) => {
     if (!user || !userProfile || !firestore) {
@@ -79,14 +69,6 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
     setIsSubmitting(true);
 
     try {
-        let resumeUrl = '';
-        if (resumeFile) {
-            const storage = getStorage(firebaseApp);
-            const storageRef = ref(storage, `alumni-resumes/${user.uid}/${Date.now()}-${resumeFile.name}`);
-            const uploadResult = await uploadBytes(storageRef, resumeFile);
-            resumeUrl = await getDownloadURL(uploadResult.ref);
-        }
-
         const contributionsRef = collection(firestore, 'alumniContributions');
         const newDocRef = doc(contributionsRef);
         await setDoc(newDocRef, {
@@ -97,7 +79,6 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
             alumniName: userProfile.name,
             description: data.description,
             suggestion: data.suggestion,
-            resumeUrl: resumeUrl,
             referenceLinks: data.referenceLinks?.split('\n').filter(link => link.trim() !== '') || [],
             createdAt: serverTimestamp(),
         });
@@ -108,7 +89,6 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
         });
 
         form.reset();
-        setResumeFile(null);
         setIsOpen(false);
     } catch (error) {
         console.error('Error submitting contribution:', error);
@@ -179,13 +159,6 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
                 </FormItem>
               )}
             />
-            <FormItem>
-                <FormLabel>Upload Your Resume (Optional)</FormLabel>
-                <FormControl>
-                    <Input type="file" accept=".pdf,.doc,.docx" onChange={handleFileChange} />
-                </FormControl>
-                <FormMessage />
-            </FormItem>
             <FormField
               control={form.control}
               name="referenceLinks"

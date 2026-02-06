@@ -120,10 +120,6 @@
         "suggestion": {
           "type": "string"
         },
-        "resumeUrl": {
-          "type": "string",
-          "format": "uri"
-        },
         "referenceLinks": {
           "type": "array",
           "items": {

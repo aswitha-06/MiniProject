@@ -29,7 +29,6 @@ export interface AlumniContribution {
   alumniName: string;
   description: string;
   suggestion: string;
-  resumeUrl?: string;
   referenceLinks?: string[];
   createdAt: Timestamp;
 }
