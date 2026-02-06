@@ -23,9 +23,9 @@ import {
 } from '@/components/ui/form';
 import { Textarea } from '@/components/ui/textarea';
 import type { Company } from '@/lib/types';
-import { useFirestore } from '@/firebase';
+import { useFirestore, setDocumentNonBlocking } from '@/firebase';
 import { useUserRole } from '@/firebase/auth/use-user-role';
-import { collection, serverTimestamp, doc, setDoc } from 'firebase/firestore';
+import { collection, serverTimestamp, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 import { Loader2 } from 'lucide-react';
 import Link from 'next/link';
@@ -56,7 +56,7 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
     defaultValues: { description: '', suggestion: '', referenceLinks: '' },
   });
 
-  const onSubmit = async (data: ContributionFormValues) => {
+  const onSubmit = (data: ContributionFormValues) => {
     if (!user || !userProfile || !firestore) {
         toast({
             variant: 'destructive',
@@ -65,41 +65,44 @@ export default function AlumniContributionForm({ isOpen, setIsOpen, company }: A
         });
         return;
     }
+
+    if (userProfile.role !== 'alumni') {
+        toast({
+            variant: 'destructive',
+            title: 'Permission Denied',
+            description: 'Only accounts with the "alumni" role can make contributions.',
+        });
+        return;
+    }
     
     setIsSubmitting(true);
 
-    try {
-        const contributionsRef = collection(firestore, 'alumniContributions');
-        const newDocRef = doc(contributionsRef);
-        await setDoc(newDocRef, {
-            id: newDocRef.id,
-            companyId: company.id,
-            companyName: company.name,
-            alumniUserId: user.uid,
-            alumniName: userProfile.name,
-            description: data.description,
-            suggestion: data.suggestion,
-            referenceLinks: data.referenceLinks?.split('\n').filter(link => link.trim() !== '') || [],
-            createdAt: serverTimestamp(),
-        });
-        
-        toast({
-            title: 'Submission Successful!',
-            description: `Thank you for sharing your insights on ${company.name}.`,
-        });
+    const contributionsRef = collection(firestore, 'alumniContributions');
+    const newDocRef = doc(contributionsRef);
+    const contributionData = {
+        id: newDocRef.id,
+        companyId: company.id,
+        companyName: company.name,
+        alumniUserId: user.uid,
+        alumniName: userProfile.name,
+        description: data.description,
+        suggestion: data.suggestion,
+        referenceLinks: data.referenceLinks?.split('\n').filter(link => link.trim() !== '') || [],
+        createdAt: serverTimestamp(),
+    };
 
-        form.reset();
-        setIsOpen(false);
-    } catch (error: any) {
-        console.error('Error submitting contribution:', error);
-        toast({
-            variant: 'destructive',
-            title: 'Submission Failed',
-            description: error.message || 'Something went wrong. Please try again.',
-        });
-    } finally {
-        setIsSubmitting(false);
-    }
+    // Use non-blocking write. Errors will be caught and emitted globally.
+    setDocumentNonBlocking(newDocRef, contributionData, {});
+    
+    // Optimistically show success and close form
+    toast({
+        title: 'Submission Queued!',
+        description: `Thank you! Your insights on ${company.name} will be saved in the background.`,
+    });
+
+    form.reset();
+    setIsOpen(false);
+    setIsSubmitting(false);
   };
   
   if (!user) {
