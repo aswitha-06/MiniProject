@@ -173,15 +173,20 @@ export default function LoginPage() {
                       />
                       </div>
                       <div className="grid gap-2">
-                      <Label htmlFor="password">Password</Label>
-                      <Input 
-                          id="password" 
-                          type="password" 
-                          required 
-                          value={studentPassword}
-                          onChange={(e) => setStudentPassword(e.target.value)}
-                          disabled={isLoading}
-                      />
+                        <div className="flex items-center">
+                          <Label htmlFor="password">Password</Label>
+                          <Link href="/forgot-password" className="ml-auto inline-block text-xs text-primary hover:underline">
+                              Forgot your password?
+                          </Link>
+                        </div>
+                        <Input 
+                            id="password" 
+                            type="password" 
+                            required 
+                            value={studentPassword}
+                            onChange={(e) => setStudentPassword(e.target.value)}
+                            disabled={isLoading}
+                        />
                       </div>
                       {error && <p className="text-sm text-destructive">{error}</p>}
                   </CardContent>
@@ -223,15 +228,20 @@ export default function LoginPage() {
                       />
                       </div>
                       <div className="grid gap-2">
-                      <Label htmlFor="alumni-password">Password</Label>
-                      <Input 
-                          id="alumni-password" 
-                          type="password" 
-                          required 
-                          value={alumniPassword}
-                          onChange={(e) => setAlumniPassword(e.target.value)}
-                          disabled={isLoading}
-                      />
+                        <div className="flex items-center">
+                          <Label htmlFor="alumni-password">Password</Label>
+                          <Link href="/forgot-password" className="ml-auto inline-block text-xs text-primary hover:underline">
+                            Forgot your password?
+                          </Link>
+                        </div>
+                        <Input 
+                            id="alumni-password" 
+                            type="password" 
+                            required 
+                            value={alumniPassword}
+                            onChange={(e) => setAlumniPassword(e.target.value)}
+                            disabled={isLoading}
+                        />
                       </div>
                       {error && <p className="text-sm text-destructive">{error}</p>}
                   </CardContent>
@@ -271,16 +281,21 @@ export default function LoginPage() {
                       />
                       </div>
                       <div className="grid gap-2">
-                      <Label htmlFor="admin-password">Password</Label>
-                      <Input 
-                          id="admin-password" 
-                          type="password" 
-                          required 
-                          placeholder="Enter password"
-                          value={adminPassword}
-                          onChange={(e) => setAdminPassword(e.target.value)}
-                          disabled={isLoading}
-                      />
+                        <div className="flex items-center">
+                          <Label htmlFor="admin-password">Password</Label>
+                          <Link href="/forgot-password" className="ml-auto inline-block text-xs text-primary hover:underline">
+                            Forgot your password?
+                          </Link>
+                        </div>
+                        <Input 
+                            id="admin-password" 
+                            type="password" 
+                            required 
+                            placeholder="Enter password"
+                            value={adminPassword}
+                            onChange={(e) => setAdminPassword(e.target.value)}
+                            disabled={isLoading}
+                        />
                       </div>
                       {error && <p className="text-sm text-destructive">{error}</p>}
                   </CardContent>
