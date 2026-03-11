@@ -51,7 +51,7 @@ export default function LoginPage() {
       const err = e as AuthError;
 
       // Special case: if admin login fails because user not found, create the admin user automatically.
-      if ((err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') && sanitizedEmail === '234g1a0516@srit.ac.in') {
+      if ((err.code === 'auth/user-not-found' || err.code === 'auth/invalid-credential') && sanitizedEmail === 'aswithamasineni25@gmail.com') {
         try {
             const userCredential = await createUserWithEmailAndPassword(auth, sanitizedEmail, password);
             const user = userCredential.user;
@@ -138,7 +138,7 @@ export default function LoginPage() {
 
   const onAdminSubmit = (e: React.FormEvent) => {
       e.preventDefault();
-      handleLogin('234g1a0516@srit.ac.in', adminPassword);
+      handleLogin('aswithamasineni25@gmail.com', adminPassword);
   }
 
   return (
@@ -276,7 +276,7 @@ export default function LoginPage() {
                       <Input 
                           id="admin-email" 
                           type="email" 
-                          value="234g1a0516@srit.ac.in"
+                          value="aswithamasineni25@gmail.com"
                           readOnly
                       />
                       </div>

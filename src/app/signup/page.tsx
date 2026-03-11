@@ -85,7 +85,7 @@ export default function SignupPage() {
   useEffect(() => {
     form.setValue('role', selectedRole);
     if(selectedRole === 'alumni') {
-        if(form.getValues('email') === '234g1a0516@srit.ac.in') {
+        if(form.getValues('email') === 'aswithamasineni25@gmail.com') {
             form.setValue('role', 'admin');
         }
     }
@@ -101,7 +101,7 @@ export default function SignupPage() {
       const finalValues = { ...values };
       const email = values.email.trim().toLowerCase();
 
-      if (email === '234g1a0516@srit.ac.in') {
+      if (email === 'aswithamasineni25@gmail.com') {
         finalValues.role = 'admin';
       } else {
         finalValues.role = selectedRole;
@@ -173,7 +173,7 @@ export default function SignupPage() {
                       : 'Create an alumni account to share your experience.'
                       }
                       <br/>
-                      To create the admin account, use `234g1a0516@srit.ac.in` email.
+                      To create the admin account, use `aswithamasineni25@gmail.com` email.
                   </CardDescription>
                   </CardHeader>
                   <CardContent className="grid gap-4">
