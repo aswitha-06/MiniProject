@@ -74,7 +74,7 @@ export default function CompaniesList() {
   const { user, role, isLoading: isUserLoading } = useUserRole();
   
   // Explicitly check role and email for admin access
-  const isAdmin = role === 'admin' && user?.email === 'tpo@srit.ac.in';
+  const isAdmin = role === 'admin' && user?.email === '234g1a0516@srit.ac.in';
 
   const companiesCollection = useMemoFirebase(() => {
     if (!firestore || !user) return null;
