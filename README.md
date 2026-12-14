@@ -1,5 +1,4 @@
-# Firebase Studio
+<h1>PlaceArchive</h1>
+<h3>Website Url</h3>
 
-This is a NextJS starter in Firebase Studio.
-
-To get started, take a look at src/app/page.tsx.
+https://place-archive-mini-project.vercel.app
